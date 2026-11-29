@@ -18,18 +18,51 @@
     .bg-siaptka-card { background-color: #FAFCFB; }
 
     @media print {
-      body * { visibility: hidden; }
-      #printAreaModal, #printAreaModal * { visibility: visible; }
-      #printAreaModal {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        padding: 0 !important;
-        margin: 0 !important;
-        box-shadow: none !important;
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
       }
-      .no-print { display: none !important; }
+
+      html, body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+
+      /* Sembunyikan seluruh antarmuka web kecuali modal pratinjau PDF */
+      body > *:not(#modalPdf) {
+        display: none !important;
+      }
+
+      #modalPdf {
+        display: block !important;
+        position: static !important;
+        background: transparent !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      #modalPdf > div {
+        max-width: 100% !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
+
+      #printAreaModal {
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+
+      #printAreaModal tr,
+      #printAreaModal .print-sign-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
     }
   </style>
 </head>
@@ -661,17 +694,15 @@
           <p id="pdfCatatan" class="text-slate-700 leading-relaxed">-</p>
         </div>
 
-        <div class="grid grid-cols-2 gap-8 pt-6 text-center text-xs">
-          <div>
-            <p class="text-slate-500">Mengetahui,</p>
-            <p class="font-bold text-slate-800">Musyrif/ah Pendamping</p>
-            <div class="h-14"></div>
-            <p id="pdfTtdMusyrif" class="font-bold underline text-slate-900">-</p>
-          </div>
-          <div>
+        <!-- TANDA TANGAN TUNGGAL WALI KELAS DENGAN QR CODE TTE -->
+        <div class="print-sign-box flex justify-end pt-6 text-center text-xs">
+          <div class="w-60">
             <p id="pdfTanggalCetak" class="text-slate-500">Surabaya, -</p>
             <p class="font-bold text-slate-800">Wali Kelas</p>
-            <div class="h-14"></div>
+            <div class="my-2 mx-auto w-24 h-24 flex items-center justify-center">
+              <img id="pdfQrWalas" src="" alt="QR TTE Wali Kelas" class="hidden w-24 h-24 object-contain" />
+              <div id="pdfQrPlaceholder" class="h-14"></div>
+            </div>
             <p id="pdfTtdWalas" class="font-bold underline text-slate-900">-</p>
           </div>
         </div>
@@ -1363,8 +1394,20 @@
       document.getElementById('pdfWalas').innerText = profil.waliKelas || '-';
       document.getElementById('pdfMusyrif').innerText = profil.musyrif || '-';
       document.getElementById('pdfTtdWalas').innerText = profil.waliKelas || '-';
-      document.getElementById('pdfTtdMusyrif').innerText = profil.musyrif || '-';
       document.getElementById('pdfTanggalCetak').innerText = `Surabaya, ${namaPeriode}`;
+
+      // Tampilkan QR Code Tanda Tangan Wali Kelas jika tersedia dari folder Drive
+      const imgQr = document.getElementById('pdfQrWalas');
+      const phQr = document.getElementById('pdfQrPlaceholder');
+      if (lap.qrWaliKelasUrl) {
+        imgQr.src = lap.qrWaliKelasUrl;
+        imgQr.classList.remove('hidden');
+        phQr.classList.add('hidden');
+      } else {
+        imgQr.src = '';
+        imgQr.classList.add('hidden');
+        phQr.classList.remove('hidden');
+      }
 
       const kolomAktif = STATE.kolomAktif;
       document.getElementById('pdfTheadAkademik').innerHTML = `
