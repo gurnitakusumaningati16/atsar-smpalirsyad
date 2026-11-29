@@ -46,9 +46,14 @@
             class="w-full h-full object-contain">
           <div style="display:none" class="w-full h-full items-center justify-center text-[#0B4D3B] font-extrabold text-xs text-center leading-tight">
             YPAS<br>SMP
-      </div>
+          </div>
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#DCFCE7]/20 text-[#DCFCE7] text-[10px] font-bold tracking-wider uppercase mb-2">
+          SMP AL-IRSYAD SURABAYA
+        </div>
         <h1 class="text-3xl font-extrabold tracking-wide">ATSAR</h1>
         <p class="text-[#DCFCE7] font-semibold text-xs tracking-wider uppercase mt-0.5">Integrated Student Progress System</p>
+        <p class="text-amber-300 font-semibold text-xs mt-1">Sekolah Islam dengan Pendidikan Holistik Qur'ani</p>
       </div>
       
       <div class="p-7 space-y-5 bg-white">
@@ -107,7 +112,7 @@
   </div>
 
   <!-- ================= DASHBOARD 1: WALI MURID / SISWA ================= -->
-  <div id="dashboardView" class="hidden flex-1 flex flex-col bg-[#FAFCFB]">
+  <div id="dashboardView" class="flex-1 flex flex-col bg-[#FAFCFB] pointer-events-none select-none">
     <header class="bg-[#0B4D3B] text-white sticky top-0 z-30 shadow-md no-print">
       <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -789,6 +794,7 @@
     // ==================== INISIALISASI DASHBOARD GURU / MUSYRIF ====================
     function initDashboardGuru(res) {
       document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.add('hidden');
       document.getElementById('guruDashboardView').classList.remove('hidden');
 
       const g = res.profilGuru;
@@ -980,7 +986,8 @@
     // ==================== INISIALISASI DASHBOARD WALI MURID / SISWA ====================
     function initDashboardWali(res) {
       document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('dashboardView').classList.remove('hidden');
+      const dash = document.getElementById('dashboardView');
+      dash.classList.remove('hidden', 'pointer-events-none', 'select-none');
 
       if (res.isKelas9) {
         const btnSiap = document.getElementById('btnSiaptkaSiswa');
@@ -1486,7 +1493,9 @@
       document.getElementById('btnSiaptkaSiswa').classList.add('hidden');
       document.getElementById('badgeSiaptka').classList.add('hidden');
 
-      document.getElementById('dashboardView').classList.add('hidden');
+      const dash = document.getElementById('dashboardView');
+      dash.classList.remove('hidden');
+      dash.classList.add('pointer-events-none', 'select-none');
       document.getElementById('guruDashboardView').classList.add('hidden');
       document.getElementById('loginView').classList.remove('hidden');
 
