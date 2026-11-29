@@ -19,8 +19,8 @@
 
     @media print {
       @page {
-        size: A4 portrait;
-        margin: 12mm 14mm;
+        size: 215mm 330mm; /* Ukuran Kertas Folio (F4) */
+        margin: 15mm 15mm 15mm 20mm; /* Atas 1.5cm, Kanan 1.5cm, Bawah 1.5cm, Kiri 2cm */
       }
 
       html, body {
@@ -31,7 +31,6 @@
         overflow: visible !important;
       }
 
-      /* Sembunyikan seluruh antarmuka web kecuali modal pratinjau PDF */
       body > *:not(#modalPdf) {
         display: none !important;
       }
@@ -56,12 +55,6 @@
         max-height: none !important;
         overflow: visible !important;
         padding: 0 !important;
-      }
-
-      #printAreaModal tr,
-      #printAreaModal .print-sign-box {
-        break-inside: avoid;
-        page-break-inside: avoid;
       }
     }
   </style>
@@ -689,12 +682,7 @@
           <div id="pdfGridAtsar" class="space-y-2 text-xs"></div>
         </div>
 
-        <div class="bg-[#DCFCE7]/50 border border-[#15803D]/25 rounded-xl p-3.5 text-xs">
-          <div class="font-bold text-[#0B4D3B] mb-1">Catatan Wali Kelas:</div>
-          <p id="pdfCatatan" class="text-slate-700 leading-relaxed">-</p>
-        </div>
-
-        <!-- GABUNGAN CATATAN + TANDA TANGAN (ANTI-PECAH KE HALAMAN 2) -->
+        <!-- CATATAN WALI KELAS + TANDA TANGAN TUNGGAL WALI KELAS (ANTI-PECAH HALAMAN) -->
         <div class="print-keep-together space-y-3">
           <div class="bg-[#DCFCE7]/50 border border-[#15803D]/25 rounded-xl p-3 text-xs">
             <div class="font-bold text-[#0B4D3B] mb-0.5">Catatan Wali Kelas:</div>
@@ -713,13 +701,9 @@
             </div>
           </div>
         </div>
-
-        <!-- FOOTER DOKUMEN CETAK -->
-        <div class="print-footer pt-3 mt-3 border-t border-slate-300 text-center">
-          <div class="font-extrabold text-[#0B4D3B] text-[11px] tracking-wide">SMP AL-IRSYAD SURABAYA</div>
-          <div class="font-semibold text-[#15803D] text-[10px]">Berintegritas dan Berprestasi</div>
-          <div id="pdfWaktuUnduh" class="text-[9px] text-slate-400 mt-1">Diunduh pada: -</div>
-        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     // ================= KONFIGURASI API BACKEND APPS SCRIPT ATSAR =================
@@ -1474,6 +1458,135 @@
       document.getElementById('modalPdf').classList.add('hidden');
     }
 
+    function cetakRaporPdf() {
+      const area = document.getElementById('printAreaModal');
+      if (!area) return;
+
+      // Format hari, tanggal, dan jam unduhan real-time (WIB)
+      const now = new Date();
+      const hariTgl = now.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      const jamUnduh = now.toLocaleTimeString('id-ID', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      const teksUnduh = `Diunduh: ${hariTgl} pukul ${jamUnduh} WIB`;
+
+      const clone = area.cloneNode(true);
+      const logoImg = clone.querySelector('img[src="logo-ypas-smp.png"]');
+      if (logoImg) {
+        logoImg.src = new URL('logo-ypas-smp.png', window.location.href).href;
+      }
+
+      const printWin = window.open('', '_blank', 'width=900,height=1200');
+      if (!printWin) {
+        alert('Mohon izinkan pop-up pada browser Anda untuk mencetak / menyimpan rapor PDF.');
+        return;
+      }
+
+      printWin.document.open();
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+          <meta charset="UTF-8">
+          <title>Rapor ATSAR - ${document.getElementById('pdfNama').innerText}</title>
+          <script src="https://cdn.tailwindcss.com"><\/script>
+          <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+          <style>
+            @page {
+              size: 215mm 330mm; /* Folio / F4 */
+              margin: 15mm 15mm 15mm 20mm; /* Atas 1.5cm, Kanan 1.5cm, Bawah 1.5cm, Kiri 2cm */
+
+              /* Pojok Kiri Atas: Identitas hari & jam download */
+              @top-left {
+                content: "${teksUnduh}";
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 7.5pt;
+                color: #64748b;
+                vertical-align: bottom;
+                padding-bottom: 3mm;
+              }
+
+              /* Tengah Bawah: Identitas Sekolah */
+              @bottom-center {
+                content: "SMP AL-IRSYAD SURABAYA — Berintegritas dan Berprestasi";
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 8pt;
+                font-weight: 700;
+                color: #0B4D3B;
+                vertical-align: top;
+                padding-top: 3mm;
+              }
+
+              /* Pojok Kanan Bawah: Nomor Halaman */
+              @bottom-right {
+                content: "Halaman " counter(page) " dari " counter(pages);
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-size: 7.5pt;
+                color: #64748b;
+                vertical-align: top;
+                padding-top: 3mm;
+              }
+            }
+
+            html, body {
+              font-family: 'Plus Jakarta Sans', sans-serif;
+              background: #FFFFFF;
+              color: #1e293b;
+              margin: 0;
+              padding: 0;
+              -webkit-print-color-adjust: exact !important;
+              print-color-adjust: exact !important;
+            }
+
+            #raporFolio {
+              width: 100%;
+              font-size: 10.5px;
+              line-height: 1.32;
+            }
+            #raporFolio > * + * {
+              margin-top: 8px !important;
+            }
+            #raporFolio table th,
+            #raporFolio table td {
+              padding-top: 3px !important;
+              padding-bottom: 3px !important;
+              font-size: 10px !important;
+            }
+            #pdfGridAtsar > div {
+              padding: 5.5px 10px !important;
+            }
+            #pdfGridAtsar > * + * {
+              margin-top: 5px !important;
+            }
+            .print-keep-together,
+            .print-sign-box {
+              break-inside: avoid;
+              page-break-inside: avoid;
+            }
+          </style>
+        </head>
+        <body>
+          <div id="raporFolio">${clone.innerHTML}</div>
+          <script>
+            window.onload = function() {
+              setTimeout(function() {
+                window.focus();
+                window.print();
+              }, 700);
+            };
+          <\/script>
+        </body>
+        </html>
+      `);
+      printWin.document.close();
+    }
+
     async function kirimFeedback(e) {
       e.preventDefault();
       const btn = document.getElementById('btnKirimFb');
@@ -1509,105 +1622,6 @@
       }
     }
 
-    function cetakRaporPdf() {
-      const area = document.getElementById('printAreaModal');
-      if (!area) return;
-
-      // Format waktu unduhan real-time (Zona Waktu Indonesia Barat)
-      const now = new Date();
-      const tglUnduh = now.toLocaleDateString('id-ID', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
-      const jamUnduh = now.toLocaleTimeString('id-ID', {
-        hour: '2-digit',
-        minute: '2-digit'
-      });
-      const elWaktu = document.getElementById('pdfWaktuUnduh');
-      if (elWaktu) {
-        elWaktu.innerText = `Diunduh pada: ${tglUnduh}, pukul ${jamUnduh} WIB`;
-      }
-
-      const clone = area.cloneNode(true);
-      const logoImg = clone.querySelector('img[src="logo-ypas-smp.png"]');
-      if (logoImg) {
-        logoImg.src = new URL('logo-ypas-smp.png', window.location.href).href;
-      }
-
-      const printWin = window.open('', '_blank', 'width=900,height=1100');
-      if (!printWin) {
-        alert('Mohon izinkan pop-up pada browser Anda untuk mencetak / menyimpan rapor PDF.');
-        return;
-      }
-
-      printWin.document.open();
-      printWin.document.write(`
-        <!DOCTYPE html>
-        <html lang="id">
-        <head>
-          <meta charset="UTF-8">
-          <title>Rapor ATSAR - ${document.getElementById('pdfNama').innerText}</title>
-          <script src="https://cdn.tailwindcss.com"><\/script>
-          <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-          <style>
-            @page {
-              size: A4 portrait;
-              margin: 8mm 11mm;
-            }
-            html, body {
-              font-family: 'Plus Jakarta Sans', sans-serif;
-              background: #FFFFFF;
-              color: #1e293b;
-              margin: 0;
-              padding: 0;
-              -webkit-print-color-adjust: exact !important;
-              print-color-adjust: exact !important;
-            }
-            #raporA4 {
-              width: 100%;
-              font-size: 10px;
-              line-height: 1.25;
-            }
-            #raporA4 > * + * {
-              margin-top: 6px !important;
-            }
-            #raporA4 table th,
-            #raporA4 table td {
-              padding-top: 2.2px !important;
-              padding-bottom: 2.2px !important;
-              font-size: 9.5px !important;
-            }
-            #pdfGridAtsar > div {
-              padding: 4.5px 9px !important;
-            }
-            #pdfGridAtsar > * + * {
-              margin-top: 4px !important;
-            }
-            .print-keep-together,
-            .print-sign-box,
-            .print-footer {
-              break-inside: avoid;
-              page-break-inside: avoid;
-            }
-          </style>
-        </head>
-        <body>
-          <div id="raporA4">${clone.innerHTML}</div>
-          <script>
-            window.onload = function() {
-              setTimeout(function() {
-                window.focus();
-                window.print();
-              }, 700);
-            };
-          <\/script>
-        </body>
-        </html>
-      `);
-      printWin.document.close();
-    }
-    
     function switchTab(tabName) {
       ['ringkasan', 'akademik', 'atsar', 'feedback'].forEach(t => {
         document.getElementById('content-' + t).classList.add('hidden');
