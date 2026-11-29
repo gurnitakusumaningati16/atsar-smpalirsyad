@@ -29,21 +29,27 @@
     }
   </style>
 </head>
-<body class="text-slate-800 antialiased">
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
 
   <!-- ================= HALAMAN LOGIN (WALI MURID / SISWA & GURU / MUSYRIF) ================= -->
-  <div id="loginView" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#063621] via-[#0b5334] to-[#0f6842]">
-    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-emerald-900/10">
+  <div id="loginView" class="flex-1 flex flex-col items-center justify-center p-4 bg-gradient-to-br from-[#063621] via-[#0b5334] to-[#0f6842]">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-emerald-900/10 my-auto">
       <div class="bg-emerald-brand p-7 text-white text-center">
-        <div class="w-16 h-16 bg-white/15 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-3.5 border border-white/20">
-          <i data-lucide="graduation-cap" class="w-8 h-8 text-emerald-100"></i>
+        <!-- LOGO YPAS-SMP PADA HALAMAN LOGIN -->
+        <div class="w-20 h-20 bg-white rounded-2xl p-2 flex items-center justify-center mx-auto mb-3.5 shadow-md border border-white/30">
+          <img src="logo-ypas-smp.png" alt="Logo YPAS SMP Al-Irsyad Surabaya"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            class="w-full h-full object-contain">
+          <div style="display:none" class="w-full h-full items-center justify-center text-emerald-900 font-extrabold text-xs text-center leading-tight">
+            YPAS<br>SMP
+          </div>
         </div>
         <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-400/20 text-emerald-100 text-[10px] font-bold tracking-wider uppercase mb-2">
           SMP AL-IRSYAD SURABAYA
         </div>
         <h1 class="text-3xl font-extrabold tracking-wide">ATSAR</h1>
         <p class="text-emerald-100 font-semibold text-xs tracking-wider uppercase mt-0.5">Integrated Student Progress System</p>
-        <p class="text-emerald-200/80 text-[11px] mt-1.5">Akademik, Pembiasaan Karakter & Modul SIAPTKA</p>
+        <p class="text-amber-300 font-semibold text-xs mt-1">Sekolah Islam dengan Pendidikan Holistik Qur'ani</p>
       </div>
       
       <div class="p-7 space-y-5">
@@ -94,22 +100,31 @@
         </form>
       </div>
     </div>
+
+    <!-- FOOTER HALAMAN LOGIN -->
+    <footer class="mt-6 text-center text-emerald-100/90 text-xs font-semibold tracking-wide">
+      SMP AL-IRSYAD Berintegritas dan Berprestasi
+    </footer>
   </div>
 
   <!-- ================= DASHBOARD 1: WALI MURID / SISWA ================= -->
-  <div id="dashboardView" class="hidden min-h-screen pb-16">
+  <div id="dashboardView" class="hidden flex-1 flex flex-col">
     <header class="bg-emerald-brand text-white sticky top-0 z-30 shadow-md no-print">
       <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
-            <i data-lucide="graduation-cap" class="w-5 h-5 text-emerald-100"></i>
+          <!-- LOGO YPAS-SMP DI HEADER WALI MURID -->
+          <div class="w-11 h-11 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-sm">
+            <img src="logo-ypas-smp.png" alt="Logo YPAS-SMP"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="w-full h-full object-contain">
+            <span style="display:none" class="text-[10px] font-extrabold text-emerald-900 text-center leading-none">YPAS<br>SMP</span>
           </div>
           <div>
             <div class="flex items-center gap-2">
               <span class="font-extrabold text-base md:text-lg tracking-wide">ATSAR</span>
               <span class="px-2 py-0.5 rounded-md bg-emerald-400/25 text-emerald-100 text-[10px] font-extrabold uppercase tracking-wider">WALI MURID</span>
             </div>
-            <p class="text-[11px] text-emerald-200">Integrated Student Progress System • SMP AL-IRSYAD SURABAYA</p>
+            <p class="text-[11px] text-emerald-100 font-medium">Integrated Student Progress System • <span class="text-amber-300">Sekolah Islam dengan Pendidikan Holistik Qur'ani</span></p>
           </div>
         </div>
 
@@ -138,7 +153,7 @@
       </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 pt-6 space-y-5">
+    <main class="max-w-6xl w-full mx-auto px-4 pt-6 pb-10 space-y-5 flex-1">
       <!-- Identitas Siswa + 4 KPI -->
       <section class="bg-white rounded-3xl p-5 md:p-6 shadow-sm border border-slate-200/80 space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
@@ -416,22 +431,31 @@
         </div>
       </div>
     </main>
+
+    <!-- FOOTER DASHBOARD WALI MURID -->
+    <footer class="bg-white border-t border-slate-200/80 py-4 text-center text-xs font-bold text-emerald-900 no-print">
+      SMP AL-IRSYAD Berintegritas dan Berprestasi
+    </footer>
   </div>
 
   <!-- ================= DASHBOARD 2: RUANG GURU & MUSYRIF (LOGIN VIA NIPA) ================= -->
-  <div id="guruDashboardView" class="hidden min-h-screen pb-16">
+  <div id="guruDashboardView" class="hidden flex-1 flex flex-col">
     <header class="bg-emerald-brand text-white sticky top-0 z-30 shadow-md">
       <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
-            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-100"></i>
+          <!-- LOGO YPAS-SMP DI HEADER MODE GURU (PENGGANTI LOGO CENTANG) -->
+          <div class="w-11 h-11 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-sm">
+            <img src="logo-ypas-smp.png" alt="Logo YPAS-SMP"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="w-full h-full object-contain">
+            <span style="display:none" class="text-[10px] font-extrabold text-emerald-900 text-center leading-none">YPAS<br>SMP</span>
           </div>
           <div>
             <div class="flex items-center gap-2">
               <span class="font-extrabold text-base md:text-lg tracking-wide">ATSAR</span>
               <span class="px-2 py-0.5 rounded-md bg-amber-400/25 text-amber-100 text-[10px] font-extrabold uppercase tracking-wider">MODE GURU / MUSYRIF</span>
             </div>
-            <p class="text-[11px] text-emerald-200">Integrated Student Progress System • SMP AL-IRSYAD SURABAYA</p>
+            <p class="text-[11px] text-emerald-100 font-medium">Integrated Student Progress System • <span class="text-amber-300">Sekolah Islam dengan Pendidikan Holistik Qur'ani</span></p>
           </div>
         </div>
 
@@ -462,7 +486,7 @@
       </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 pt-6 space-y-5">
+    <main class="max-w-6xl w-full mx-auto px-4 pt-6 pb-10 space-y-5 flex-1">
       <section class="bg-white rounded-3xl p-5 md:p-6 shadow-sm border border-slate-200/80 space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
@@ -534,6 +558,11 @@
         </div>
       </section>
     </main>
+
+    <!-- FOOTER DASHBOARD GURU -->
+    <footer class="bg-white border-t border-slate-200/80 py-4 text-center text-xs font-bold text-emerald-900">
+      SMP AL-IRSYAD Berintegritas dan Berprestasi
+    </footer>
   </div>
 
   <!-- ================= MODAL BALAS / KIRIM PENGINGAT GURU ================= -->
@@ -586,10 +615,13 @@
 
       <div id="printAreaModal" class="p-6 md:p-8 max-h-[80vh] overflow-y-auto space-y-5 text-slate-800 bg-white">
         <div class="flex justify-between items-start pb-4 border-b-2 border-emerald-800">
-          <div>
-            <h2 class="text-lg font-extrabold text-emerald-900 tracking-tight">SMP AL-IRSYAD SURABAYA</h2>
-            <p class="text-xs font-semibold text-emerald-800">ATSAR — Integrated Student Progress System</p>
-            <p class="text-[11px] text-slate-500">Laporan Perkembangan Akademik & Karakter Bulanan</p>
+          <div class="flex items-center gap-3">
+            <img src="logo-ypas-smp.png" alt="Logo YPAS-SMP" onerror="this.style.display='none'" class="w-12 h-12 object-contain">
+            <div>
+              <h2 class="text-lg font-extrabold text-emerald-900 tracking-tight">SMP AL-IRSYAD SURABAYA</h2>
+              <p class="text-xs font-semibold text-emerald-800">ATSAR — Integrated Student Progress System</p>
+              <p class="text-[11px] text-slate-500">Sekolah Islam dengan Pendidikan Holistik Qur'ani</p>
+            </div>
           </div>
           <div class="text-right">
             <div id="pdfPeriode" class="text-xs font-extrabold text-emerald-900">-</div>
@@ -649,7 +681,7 @@
 
   <script>
     // ================= KONFIGURASI API BACKEND APPS SCRIPT ATSAR =================
-    const API_ATSAR_URL = "https://script.google.com/macros/s/AKfycbza7yd8TkPkpH1GwhRYquZMtJ-lRIM4HAI16WV1I9eBjTm3mmCW3ms7YjAYRtDp4J_R/exec";
+    const API_ATSAR_URL = "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOY_ATSAR_ANDA/exec";
 
     async function callAtsarApi(action, paramsObj = {}) {
       const query = new URLSearchParams({ action, ...paramsObj });
