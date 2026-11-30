@@ -1144,7 +1144,6 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
       const pesanTeks = document.getElementById('mgInputPesan').value;
       const noWaManual = document.getElementById('mgInputNoWa').value.trim();
 
-      // Jika rilis_wa, langsung buka WhatsApp tanpa wajib menunggu simpan ke sheet feedback
       if (tipe === 'rilis_wa') {
         bukaWhatsAppDenganPesan(noWaManual, pesanTeks);
         tutupModalGuru();
@@ -1355,22 +1354,61 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
       };
     }
 
+    // Mendukung struktur baru (m.kolomDinamis) maupun struktur lama (m.sum1, m.tugas1, dll.)
     function deteksiKolomAktif(mapelList) {
+      if (!Array.isArray(mapelList) || mapelList.length === 0) return [];
+
+      // 1. Cek apakah backend mengirim array kolomDinamis
+      const mapelDenganDinamis = mapelList.find(m => Array.isArray(m.kolomDinamis) && m.kolomDinamis.length > 0);
+      if (mapelDenganDinamis) {
+        const semuaLabel = [];
+        mapelList.forEach(m => {
+          (m.kolomDinamis || []).forEach(kd => {
+            if (kd && kd.label && !semuaLabel.includes(kd.label)) {
+              semuaLabel.push(kd.label);
+            }
+          });
+        });
+
+        return semuaLabel
+          .filter(lbl => mapelList.some(m => {
+            const found = (m.kolomDinamis || []).find(kd => kd.label === lbl);
+            return found && found.nilai !== '-' && found.nilai !== '' && found.nilai !== null && found.nilai !== undefined;
+          }))
+          .map(lbl => ({
+            key: lbl,
+            label: lbl,
+            isAvg: /rata/i.test(lbl),
+            isSum2: /^sum\s*2$/i.test(lbl)
+          }));
+      }
+
+      // 2. Fallback untuk data lama (tanpa kolomDinamis)
       const kandidat = [
-        { key: 'sum1', label: 'SUM 1', isAvg: false },
-        { key: 'sts', label: 'STS', isAvg: false },
-        { key: 'sum2', label: 'SUM 2', isAvg: false },
-        { key: 'rataKelasSum2', label: 'Rata-Rata Kelas', isAvg: true },
-        { key: 'tugas1', label: 'Tugas 1', isAvg: false },
-        { key: 'tugas2', label: 'Tugas 2', isAvg: false }
+        { key: 'sum1', label: 'SUM 1', isAvg: false, isSum2: false },
+        { key: 'sts', label: 'STS', isAvg: false, isSum2: false },
+        { key: 'sum2', label: 'SUM 2', isAvg: false, isSum2: true },
+        { key: 'rataKelasSum2', label: 'Rata-Rata Kelas', isAvg: true, isSum2: false },
+        { key: 'tugas1', label: 'Tugas 1', isAvg: false, isSum2: false },
+        { key: 'tugas2', label: 'Tugas 2', isAvg: false, isSum2: false },
+        { key: 'tugas3', label: 'Tugas 3', isAvg: false, isSum2: false }
       ];
       return kandidat.filter(k =>
-        mapelList.some(m => m[k.key] !== '-' && m[k.key] !== '' && m[k.key] !== null && m[k.key] !== undefined && Number(m[k.key]) !== 1)
+        mapelList.some(m => m[k.key] !== '-' && m[k.key] !== '' && m[k.key] !== null && m[k.key] !== undefined)
       );
     }
 
+    function ambilNilaiKolomMapel(mapelObj, kolomObj) {
+      if (!mapelObj || !kolomObj) return '-';
+      if (Array.isArray(mapelObj.kolomDinamis)) {
+        const found = mapelObj.kolomDinamis.find(kd => kd.label === kolomObj.label || kd.label === kolomObj.key);
+        if (found) return formatNilaiSel(found.nilai);
+      }
+      return formatNilaiSel(mapelObj[kolomObj.key]);
+    }
+
     function formatNilaiSel(val) {
-      if (val === '-' || val === '' || val === null || val === undefined || Number(val) === 1) return '-';
+      if (val === '-' || val === '' || val === null || val === undefined) return '-';
       return val;
     }
 
@@ -1418,9 +1456,9 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
       tbody.innerHTML = '';
       mapelList.forEach((m, idx) => {
         const tdCols = kolomAktif.map(k => {
-          const valDisp = formatNilaiSel(m[k.key]);
+          const valDisp = ambilNilaiKolomMapel(m, k);
           if (k.isAvg) return `<td class="py-3 px-3 text-center font-semibold text-slate-500 bg-[#FAFCFB]">${valDisp}</td>`;
-          if (k.key === 'sum2') return `<td class="py-3 px-3 text-center font-extrabold text-[#0B4D3B] bg-[#DCFCE7]/30">${valDisp}</td>`;
+          if (k.isSum2) return `<td class="py-3 px-3 text-center font-extrabold text-[#0B4D3B] bg-[#DCFCE7]/30">${valDisp}</td>`;
           return `<td class="py-3 px-3 text-center font-semibold text-slate-700">${valDisp}</td>`;
         }).join('');
 
@@ -1648,7 +1686,7 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
       document.getElementById('pdfTbodyAkademik').innerHTML = (ak.mapel || []).map(m => `
         <tr>
           <td class="border border-slate-200 py-1.5 px-3 font-medium">${m.nama}</td>
-          ${kolomAktif.map(k => `<td class="border border-slate-200 py-1.5 px-2 text-center ${k.key === 'sum2' ? 'font-bold' : ''}">${formatNilaiSel(m[k.key])}</td>`).join('')}
+          ${kolomAktif.map(k => `<td class="border border-slate-200 py-1.5 px-2 text-center ${k.isSum2 ? 'font-bold' : ''}">${ambilNilaiKolomMapel(m, k)}</td>`).join('')}
         </tr>`
       ).join('');
 
