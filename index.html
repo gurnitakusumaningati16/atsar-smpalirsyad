@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ATSAR — Integrated Student Progress System | SMP AL-IRSYAD SURABAYA</title>
-  <title>ATSAR — Integrated Student Progress System | SMP AL-IRSYAD SURABAYA</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -21,10 +20,9 @@
 
     @media print {
       @page {
-        size: 215mm 330mm; /* Ukuran Kertas Folio (F4) */
-        margin: 15mm 15mm 15mm 20mm; /* Atas 1.5cm, Kanan 1.5cm, Bawah 1.5cm, Kiri 2cm */
+        size: 215mm 330mm;
+        margin: 15mm 15mm 15mm 20mm;
       }
-
       html, body {
         background: #FFFFFF !important;
         margin: 0 !important;
@@ -32,11 +30,9 @@
         height: auto !important;
         overflow: visible !important;
       }
-
       body > *:not(#modalPdf) {
         display: none !important;
       }
-
       #modalPdf {
         display: block !important;
         position: static !important;
@@ -44,7 +40,6 @@
         padding: 0 !important;
         overflow: visible !important;
       }
-
       #modalPdf > div {
         max-width: 100% !important;
         width: 100% !important;
@@ -52,7 +47,6 @@
         border-radius: 0 !important;
         overflow: visible !important;
       }
-
       #printAreaModal {
         max-height: none !important;
         overflow: visible !important;
@@ -63,11 +57,10 @@
 </head>
 <body class="text-slate-800 antialiased flex flex-col min-h-screen">
 
-  <!-- ================= HALAMAN LOGIN (OVERLAY TRANSPARAN HIJAU + PREVIEW DASHBOARD) ================= -->
+  <!-- ================= HALAMAN LOGIN ================= -->
   <div id="loginView" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-[#0B4D3B]/85 backdrop-blur-md overflow-y-auto">
     <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-[#0B4D3B]/15 my-auto">
       <div class="bg-[#0B4D3B] px-6 py-5 text-white text-center">
-        <!-- LOGO YPAS-SMP PADA HALAMAN LOGIN -->
         <div class="w-16 h-16 bg-white rounded-2xl p-1.5 flex items-center justify-center mx-auto mb-2.5 shadow-md border border-white/30">
           <img src="logo-ypas-smp.png" alt="Logo YPAS SMP Al-Irsyad Surabaya"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -80,8 +73,7 @@
         <p class="text-[#DCFCE7] font-semibold text-[11px] tracking-wider uppercase mt-0.5">Integrated Student Progress System</p>
       </div>
       
-      <div class="p-7 space-y-5 bg-white">
-        <!-- Switcher Peran Login -->
+      <div class="p-6 sm:p-7 space-y-5 bg-white">
         <div class="grid grid-cols-2 p-1 rounded-2xl bg-[#FAFCFB] border border-slate-200/80">
           <button type="button" id="btnRoleWali" onclick="setLoginRole('wali')"
             class="py-2.5 rounded-xl text-xs font-extrabold bg-white text-[#0B4D3B] shadow-sm transition flex items-center justify-center gap-1.5">
@@ -129,7 +121,6 @@
       </div>
     </div>
 
-    <!-- FOOTER HALAMAN LOGIN -->
     <footer class="mt-6 text-center text-[#DCFCE7] text-xs font-semibold tracking-wide">
       SMP AL-IRSYAD SURABAYA - Berintegritas dan Berprestasi
     </footer>
@@ -140,7 +131,6 @@
     <header class="bg-[#0B4D3B] text-white sticky top-0 z-30 shadow-md no-print">
       <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <!-- LOGO YPAS-SMP DI HEADER WALI MURID -->
           <div class="w-11 h-11 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-sm">
             <img src="logo-ypas-smp.png" alt="Logo YPAS-SMP"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -246,10 +236,10 @@
               <div class="w-8 h-8 rounded-xl bg-[#DCFCE7] text-[#0B4D3B] flex items-center justify-center"><i data-lucide="heart-handshake" class="w-4 h-4"></i></div>
             </div>
             <div class="flex items-baseline gap-2 mt-2">
-              <span id="kpiAtsarPredikat" class="text-xl font-extrabold text-slate-900">-</span>
-              <span id="kpiAtsarPersen" class="px-2 py-0.5 rounded-md bg-[#DCFCE7] text-[#15803D] text-[11px] font-bold">0%</span>
+              <span id="kpiAtsarPredikat" class="text-lg font-extrabold text-slate-900 leading-tight">-</span>
+              <span id="kpiAtsarPersen" class="px-2 py-0.5 rounded-md bg-[#DCFCE7] text-[#15803D] text-[11px] font-bold shrink-0">0%</span>
             </div>
-            <p class="text-[11px] text-slate-400 mt-1">Skala Berjamaah 5 Waktu</p>
+            <p class="text-[11px] text-slate-400 mt-1">Pembiasaan Berjama'ah 5 Waktu</p>
           </div>
 
           <div class="p-4 rounded-2xl border border-slate-200/80 bg-[#FAFCFB]">
@@ -282,7 +272,6 @@
           <i data-lucide="message-circle" class="w-4 h-4"></i><span>Umpan Balik Orang Tua</span>
           <span id="dotFb" class="w-2 h-2 rounded-full bg-amber-500"></span>
         </button>
-        <!-- Tombol SSO SIAPTKA Otomatis Siswa Kelas 9 -->
         <a id="btnSiaptkaSiswa" href="#" target="_blank"
           class="hidden px-4 py-2.5 rounded-xl text-xs font-extrabold bg-amber-100/80 hover:bg-amber-200 text-amber-900 border border-amber-300 flex items-center gap-2 whitespace-nowrap transition ml-auto">
           <i data-lucide="rocket" class="w-4 h-4 text-amber-600"></i>
@@ -291,176 +280,207 @@
         </a>
       </nav>
 
-      <div id="loadingBox" class="hidden bg-white rounded-3xl p-12 text-center border border-slate-200">
-        <div class="inline-block w-8 h-8 border-4 border-[#0B4D3B] border-t-transparent rounded-full animate-spin mb-2"></div>
-        <p class="text-xs font-semibold text-slate-500">Menyiapkan visualisasi laporan siswa...</p>
-      </div>
-
-      <!-- TAB 1: RINGKASAN & TREN -->
-      <div id="content-ringkasan" class="space-y-4">
-        <div class="grid lg:grid-cols-3 gap-4">
-          <div class="lg:col-span-2 space-y-4">
-            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm">
-              <div class="flex items-center justify-between mb-4">
-                <div>
-                  <h3 class="font-bold text-sm text-slate-900">Tren Perkembangan Nilai Akademik</h3>
-                  <p class="text-[11px] text-slate-400">Perkembangan rata-rata capaian belajar siswa per periode laporan</p>
-                </div>
-                <span class="px-2.5 py-1 rounded-lg bg-[#DCFCE7] text-[#15803D] text-[11px] font-bold">Skala 0 – 100</span>
-              </div>
-              <div class="h-60"><canvas id="chartTrenBulanan"></canvas></div>
-            </div>
-
-            <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm flex items-start gap-4">
-              <div class="w-10 h-10 rounded-2xl bg-[#DCFCE7] text-[#0B4D3B] flex items-center justify-center shrink-0"><i data-lucide="quote" class="w-5 h-5"></i></div>
-              <div>
-                <h4 class="font-bold text-sm text-slate-900">Catatan Wali Kelas & Musyrif</h4>
-                <p id="txtSubCatatan" class="text-[11px] text-slate-400 mb-2">-</p>
-                <p id="txtCatatanWalasRingkas" class="text-xs text-slate-700 leading-relaxed bg-[#FAFCFB] p-3.5 rounded-2xl border border-slate-200/70">-</p>
-              </div>
-            </div>
+      <!-- SKELETON LOADING WALI MURID -->
+      <div id="loadingBox" class="hidden bg-white rounded-3xl p-6 border border-slate-200 space-y-4 animate-pulse">
+        <div class="flex items-center justify-between">
+          <div class="space-y-2">
+            <div class="h-4 w-48 bg-slate-200 rounded-lg"></div>
+            <div class="h-3 w-64 bg-slate-100 rounded-lg"></div>
           </div>
-
-          <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
-            <div>
-              <h3 class="font-bold text-sm text-slate-900">Peta Karakter & Ibadah (ATSAR)</h3>
-              <p class="text-[11px] text-slate-400">Keseimbangan 4 dimensi pembiasaan siswa</p>
-            </div>
-            <div class="h-56 my-2 flex items-center justify-center"><canvas id="chartRadarAtsar"></canvas></div>
-            <div id="ringkasanAtsarList" class="space-y-2.5 pt-3 border-t border-slate-100 text-xs"></div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#DCFCE7] text-[#0B4D3B] text-xs font-bold">
+            <span class="w-3.5 h-3.5 border-2 border-[#0B4D3B] border-t-transparent rounded-full animate-spin"></span>
+            <span>Memuat data rapor...</span>
           </div>
         </div>
-      </div>
-
-      <!-- TAB 2: LAPORAN AKADEMIK -->
-      <div id="content-akademik" class="hidden space-y-4">
-        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-          <div class="px-6 py-4 bg-[#FAFCFB] border-b border-slate-200 flex flex-wrap justify-between items-center gap-2">
-            <div>
-              <h3 class="font-bold text-sm text-slate-900">Capaian Nilai Akademik (16 Mata Pelajaran)</h3>
-              <p id="subHeaderAkademikWalas" class="text-xs text-slate-500 mt-0.5">Wali Kelas: -</p>
-            </div>
-            <span id="txtWaktuSinkron" class="text-[11px] font-medium text-slate-400"></span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead id="theadMapel"></thead>
-              <tbody id="tbodyMapel" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 3: LAPORAN ATSAR -->
-      <div id="content-atsar" class="hidden space-y-4">
-        <div class="bg-[#DCFCE7]/50 border border-[#15803D]/20 rounded-2xl p-4 space-y-2.5 text-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-extrabold text-[#0B4D3B]">Pendampingan Karakter & Pembiasaan Ibadah (ATSAR)</div>
-            <div id="subHeaderAtsarPendamping" class="text-[#15803D] font-bold">Wali Kelas: - • Musyrif/ah: -</div>
-          </div>
-          <div class="grid md:grid-cols-2 gap-2 pt-2 border-t border-[#15803D]/15 text-[11px] text-[#0B4D3B]">
-            <div class="bg-[#FAFCFB] rounded-xl px-3 py-2 border border-[#15803D]/15">
-              <strong>Ketentuan Aspek A (Sholat Wajib 5 Waktu):</strong> Penilaian mengukur konsistensi <em>sholat berjama'ah</em> (Selalu ≥97%, Sering 75–96%, Jarang 52–74%, Tidak Pernah &lt;52%).
-            </div>
-            <div class="bg-[#FAFCFB] rounded-xl px-3 py-2 border border-[#15803D]/15">
-              <strong>Ketentuan Aspek B, C, D (Amalan & Adab di Rumah):</strong> Penilaian mengukur pembiasaan harian (Selalu ≥94%, Sering 53–93%, Jarang 1–52%, Tidak Pernah 0%).
-            </div>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-4">
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
-            <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-xl bg-[#0B4D3B] text-white flex items-center justify-center text-xs font-extrabold">A</span>
-              <div><h3 class="font-bold text-sm text-slate-900">Kegiatan Sholat Wajib 5 Waktu</h3><p class="text-[11px] text-slate-400">Capaian sholat fardhu berjama'ah</p></div>
-            </div>
-            <div id="listSholatWajib" class="space-y-2.5 text-xs pt-1"></div>
-          </div>
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
-            <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-xl bg-[#0B4D3B] text-white flex items-center justify-center text-xs font-extrabold">B</span>
-              <div><h3 class="font-bold text-sm text-slate-900">Dzikir, Doa, Sholat Sunnah & Tilawah</h3><p class="text-[11px] text-slate-400">Amalan yaumiyah & interaksi Al-Qur'an</p></div>
-            </div>
-            <div id="listIbadahSunnah" class="space-y-2.5 text-xs pt-1"></div>
-          </div>
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
-            <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-xl bg-[#0B4D3B] text-white flex items-center justify-center text-xs font-extrabold">C</span>
-              <div><h3 class="font-bold text-sm text-slate-900">Kegiatan Akhlaq Mulia di Rumah</h3><p class="text-[11px] text-slate-400">Birrul walidain, adab & komunikasi keluarga</p></div>
-            </div>
-            <div id="listAkhlaq" class="space-y-2.5 text-xs pt-1"></div>
-          </div>
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
-            <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-xl bg-[#0B4D3B] text-white flex items-center justify-center text-xs font-extrabold">D</span>
-              <div><h3 class="font-bold text-sm text-slate-900">Kegiatan Peduli & Mandiri di Rumah</h3><p class="text-[11px] text-slate-400">Tanggung jawab pribadi & lingkungan</p></div>
-            </div>
-            <div id="listMandiri" class="space-y-2.5 text-xs pt-1"></div>
-          </div>
-        </div>
-
         <div class="grid md:grid-cols-3 gap-4">
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
-            <div class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-extrabold">E</span><h4 class="font-bold text-xs text-slate-900">Catatan Prestasi</h4></div>
-            <div id="txtPrestasi" class="p-3 rounded-2xl bg-[#FAFCFB] border border-slate-200/70 text-xs text-slate-700">-</div>
-          </div>
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
-            <div class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-800 flex items-center justify-center text-xs font-extrabold">F</span><h4 class="font-bold text-xs text-slate-900">Catatan Kedisiplinan / Pelanggaran</h4></div>
-            <div id="txtPelanggaran" class="p-3 rounded-2xl bg-[#DCFCE7]/50 border border-[#15803D]/20 text-xs font-semibold text-[#15803D]">-</div>
-          </div>
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
-            <div class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-extrabold">G</span><h4 class="font-bold text-xs text-slate-900">Rekap Keterlambatan</h4></div>
-            <div id="txtKeterlambatan" class="p-3 rounded-2xl bg-[#FAFCFB] border border-slate-200/70 text-xs text-slate-700">-</div>
-          </div>
+          <div class="md:col-span-2 h-52 bg-slate-100 rounded-2xl"></div>
+          <div class="h-52 bg-slate-100 rounded-2xl"></div>
         </div>
       </div>
 
-      <!-- TAB 4: UMPAN BALIK ORANG TUA -->
-      <div id="content-feedback" class="hidden no-print">
-        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
-          <div>
-            <h3 class="font-bold text-base text-slate-900">Konfirmasi & Umpan Balik Wali Murid</h3>
-            <p class="text-xs text-slate-500">Tanggapan Anda akan langsung terkirim ke Wali Kelas dan Musyrif pendamping.</p>
-          </div>
+      <!-- ERROR / TIMEOUT PANEL WALI MURID DENGAN TOMBOL MUAT ULANG DATA -->
+      <div id="errorWaliBox" class="hidden bg-white rounded-3xl p-8 text-center border border-rose-200 shadow-sm space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
+          <i data-lucide="wifi-off" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-extrabold text-sm text-slate-900">Koneksi Internet Lambat atau Terputus</h3>
+        <p id="errorWaliMsg" class="text-xs text-slate-500 max-w-md mx-auto">Data laporan belum berhasil dimuat sepenuhnya dari server sekolah.</p>
+        <button type="button" onclick="loadPeriodeData()"
+          class="inline-flex items-center gap-2 bg-[#0B4D3B] hover:bg-[#073629] text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow transition">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span>Muat Ulang Data</span>
+        </button>
+      </div>
 
-          <div id="riwayatFbBox" class="hidden p-4 rounded-2xl bg-[#DCFCE7]/50 border border-[#15803D]/25 text-xs space-y-1.5">
-            <div class="font-bold text-[#0B4D3B]">Status Komunikasi & Tanggapan (<span id="fbTime"></span>):</div>
-            <p class="text-slate-700">"<span id="fbPesanTerkirim" class="italic"></span>"</p>
-            <div id="fbBalasanGuruBox" class="hidden p-3 rounded-xl bg-white border border-[#15803D]/20 text-[#0B4D3B] font-semibold">
-              💬 Pesan Wali Kelas / Musyrif: <span id="fbStatusTl"></span>
+      <!-- CONTAINER UTAMA KONTEN TAB WALI MURID -->
+      <div id="waliTabsContainer" class="space-y-4">
+        <!-- TAB 1: RINGKASAN & TREN -->
+        <div id="content-ringkasan" class="space-y-4">
+          <div class="grid lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 space-y-4">
+              <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <h3 class="font-bold text-sm text-slate-900">Tren Perkembangan Nilai Akademik</h3>
+                    <p class="text-[11px] text-slate-400">Perkembangan rata-rata capaian belajar siswa per periode laporan</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#DCFCE7] text-[#15803D] text-[11px] font-bold">Skala 0 – 100</span>
+                </div>
+                <div class="h-60"><canvas id="chartTrenBulanan"></canvas></div>
+              </div>
+
+              <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm flex items-start gap-4">
+                <div class="w-10 h-10 rounded-2xl bg-[#DCFCE7] text-[#0B4D3B] flex items-center justify-center shrink-0"><i data-lucide="quote" class="w-5 h-5"></i></div>
+                <div>
+                  <h4 class="font-bold text-sm text-slate-900">Catatan Wali Kelas & Musyrif</h4>
+                  <p id="txtSubCatatan" class="text-[11px] text-slate-400 mb-2">-</p>
+                  <p id="txtCatatanWalasRingkas" class="text-xs text-slate-700 leading-relaxed bg-[#FAFCFB] p-3.5 rounded-2xl border border-slate-200/70">-</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-sm text-slate-900">Peta Karakter & Ibadah (ATSAR)</h3>
+                <p class="text-[11px] text-slate-400">Keseimbangan 4 dimensi pembiasaan siswa</p>
+              </div>
+              <div class="h-56 my-2 flex items-center justify-center"><canvas id="chartRadarAtsar"></canvas></div>
+              <div id="ringkasanAtsarList" class="space-y-2.5 pt-3 border-t border-slate-100 text-xs"></div>
             </div>
           </div>
+        </div>
 
-          <form id="formFeedback" onsubmit="kirimFeedback(event)" class="space-y-4">
+        <!-- TAB 2: LAPORAN AKADEMIK -->
+        <div id="content-akademik" class="hidden space-y-4">
+          <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 bg-[#FAFCFB] border-b border-slate-200 flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <h3 class="font-bold text-sm text-slate-900">Capaian Nilai Akademik (16 Mata Pelajaran)</h3>
+                <p id="subHeaderAkademikWalas" class="text-xs text-slate-500 mt-0.5">Wali Kelas: -</p>
+              </div>
+              <span id="txtWaktuSinkron" class="text-[11px] font-medium text-slate-400"></span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead id="theadMapel"></thead>
+                <tbody id="tbodyMapel" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: LAPORAN ATSAR -->
+        <div id="content-atsar" class="hidden space-y-4">
+          <div class="bg-[#DCFCE7]/50 border border-[#15803D]/20 rounded-2xl p-4 space-y-2.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-extrabold text-[#0B4D3B]">Pendampingan Karakter & Pembiasaan Ibadah (ATSAR)</div>
+              <div id="subHeaderAtsarPendamping" class="text-[#15803D] font-bold">Wali Kelas: - • Musyrif/ah: -</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-2 pt-2 border-t border-[#15803D]/15 text-[11px] text-[#0B4D3B]">
+              <div class="bg-[#FAFCFB] rounded-xl px-3 py-2 border border-[#15803D]/15">
+                <strong>Tahapan Pembinaan Aspek A (Sholat Wajib 5 Waktu Berjama'ah):</strong><br>
+                Istiqomah (≥97%), Terbiasa Baik (75–96%), Mulai Terbiasa (52–74%), Perlu Pendampingan (&lt;52%).
+              </div>
+              <div class="bg-[#FAFCFB] rounded-xl px-3 py-2 border border-[#15803D]/15">
+                <strong>Tahapan Pembinaan Aspek B, C, D (Amalan & Adab di Rumah):</strong><br>
+                Istiqomah (≥94%), Terbiasa Baik (53–93%), Tahap Pembiasaan (1–52%), Pendampingan Awal (0%).
+              </div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-[#0B4D3B] text-white flex items-center justify-center text-xs font-extrabold">A</span>
+                <div><h3 class="font-bold text-sm text-slate-900">Kegiatan Sholat Wajib 5 Waktu</h3><p class="text-[11px] text-slate-400">Capaian pembiasaan sholat fardhu berjama'ah</p></div>
+              </div>
+              <div id="listSholatWajib" class="space-y-2.5 text-xs pt-1"></div>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-[#0B4D3B] text-white flex items-center justify-center text-xs font-extrabold">B</span>
+                <div><h3 class="font-bold text-sm text-slate-900">Dzikir, Doa, Sholat Sunnah & Tilawah</h3><p class="text-[11px] text-slate-400">Amalan yaumiyah & interaksi Al-Qur'an</p></div>
+              </div>
+              <div id="listIbadahSunnah" class="space-y-2.5 text-xs pt-1"></div>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-[#0B4D3B] text-white flex items-center justify-center text-xs font-extrabold">C</span>
+                <div><h3 class="font-bold text-sm text-slate-900">Kegiatan Akhlaq Mulia di Rumah</h3><p class="text-[11px] text-slate-400">Birrul walidain, adab & komunikasi keluarga</p></div>
+              </div>
+              <div id="listAkhlaq" class="space-y-2.5 text-xs pt-1"></div>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-[#0B4D3B] text-white flex items-center justify-center text-xs font-extrabold">D</span>
+                <div><h3 class="font-bold text-sm text-slate-900">Kegiatan Peduli & Mandiri di Rumah</h3><p class="text-[11px] text-slate-400">Tanggung jawab pribadi & lingkungan</p></div>
+              </div>
+              <div id="listMandiri" class="space-y-2.5 text-xs pt-1"></div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
+              <div class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-extrabold">E</span><h4 class="font-bold text-xs text-slate-900">Catatan Prestasi</h4></div>
+              <div id="txtPrestasi" class="p-3 rounded-2xl bg-[#FAFCFB] border border-slate-200/70 text-xs text-slate-700">-</div>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
+              <div class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-800 flex items-center justify-center text-xs font-extrabold">F</span><h4 class="font-bold text-xs text-slate-900">Catatan Kedisiplinan / Pelanggaran</h4></div>
+              <div id="txtPelanggaran" class="p-3 rounded-2xl bg-[#DCFCE7]/50 border border-[#15803D]/20 text-xs font-semibold text-[#15803D]">-</div>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
+              <div class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-extrabold">G</span><h4 class="font-bold text-xs text-slate-900">Rekap Keterlambatan</h4></div>
+              <div id="txtKeterlambatan" class="p-3 rounded-2xl bg-[#FAFCFB] border border-slate-200/70 text-xs text-slate-700">-</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: UMPAN BALIK ORANG TUA -->
+        <div id="content-feedback" class="hidden no-print">
+          <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">Validasi Pembiasaan Ibadah & Akhlaq di Rumah</label>
-              <select id="fbValidasi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold outline-none bg-[#FAFCFB] focus:bg-white">
-                <option value="Sesuai dengan keseharian anak di rumah">Sesuai dengan keseharian anak di rumah</option>
-                <option value="Perlu pendampingan bersama antara sekolah dan rumah">Perlu pendampingan bersama antara sekolah dan rumah</option>
-                <option value="Ada catatan khusus yang ingin kami sampaikan">Ada catatan khusus yang ingin kami sampaikan</option>
-              </select>
+              <h3 class="font-bold text-base text-slate-900">Konfirmasi & Umpan Balik Wali Murid</h3>
+              <p class="text-xs text-slate-500">Tanggapan Anda akan langsung terkirim ke Wali Kelas dan Musyrif pendamping.</p>
             </div>
 
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">Pesan / Tanggapan / Permohonan Konsultasi untuk Wali Kelas & Musyrif</label>
-              <textarea id="fbPesan" rows="3" required placeholder="Tuliskan tanggapan, doa, atau catatan perkembangan ananda di rumah..."
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-[#0B4D3B]"></textarea>
+            <div id="riwayatFbBox" class="hidden p-4 rounded-2xl bg-[#DCFCE7]/50 border border-[#15803D]/25 text-xs space-y-1.5">
+              <div class="font-bold text-[#0B4D3B]">Status Komunikasi & Tanggapan (<span id="fbTime"></span>):</div>
+              <p class="text-slate-700">"<span id="fbPesanTerkirim" class="italic"></span>"</p>
+              <div id="fbBalasanGuruBox" class="hidden p-3 rounded-xl bg-white border border-[#15803D]/20 text-[#0B4D3B] font-semibold">
+                💬 Pesan Wali Kelas / Musyrif: <span id="fbStatusTl"></span>
+              </div>
             </div>
 
-            <label class="flex items-center gap-2.5 text-xs font-semibold text-slate-700 cursor-pointer">
-              <input type="checkbox" id="fbKonfirmasi" required checked class="w-4 h-4 accent-[#0B4D3B] rounded">
-              <span>Saya menyatakan telah membaca dan memahami laporan perkembangan belajar & sikap ananda periode ini.</span>
-            </label>
+            <form id="formFeedback" onsubmit="kirimFeedback(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Validasi Pembiasaan Ibadah & Akhlaq di Rumah</label>
+                <select id="fbValidasi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold outline-none bg-[#FAFCFB] focus:bg-white">
+                  <option value="Sesuai dengan keseharian anak di rumah">Sesuai dengan keseharian anak di rumah</option>
+                  <option value="Perlu pendampingan bersama antara sekolah dan rumah">Perlu pendampingan bersama antara sekolah dan rumah</option>
+                  <option value="Ada catatan khusus yang ingin kami sampaikan">Ada catatan khusus yang ingin kami sampaikan</option>
+                </select>
+              </div>
 
-            <button type="submit" id="btnKirimFb" class="bg-[#0B4D3B] hover:bg-[#073629] text-white text-xs font-bold px-5 py-3 rounded-xl shadow transition inline-flex items-center gap-2">
-              <i data-lucide="send" class="w-3.5 h-3.5"></i><span>Kirim Umpan Balik ke Sekolah</span>
-            </button>
-          </form>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pesan / Tanggapan / Permohonan Konsultasi untuk Wali Kelas & Musyrif</label>
+                <textarea id="fbPesan" rows="3" required placeholder="Tuliskan tanggapan, doa, atau catatan perkembangan ananda di rumah..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-[#0B4D3B]"></textarea>
+              </div>
+
+              <label class="flex items-center gap-2.5 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input type="checkbox" id="fbKonfirmasi" required checked class="w-4 h-4 accent-[#0B4D3B] rounded">
+                <span>Saya menyatakan telah membaca dan memahami laporan perkembangan belajar & sikap ananda periode ini.</span>
+              </label>
+
+              <button type="submit" id="btnKirimFb" class="bg-[#0B4D3B] hover:bg-[#073629] text-white text-xs font-bold px-5 py-3 rounded-xl shadow transition inline-flex items-center gap-2">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i><span>Kirim Umpan Balik ke Sekolah</span>
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </main>
 
-    <!-- FOOTER DASHBOARD WALI MURID -->
     <footer class="bg-white border-t border-slate-200/80 py-4 text-center text-xs font-bold text-[#0B4D3B] no-print">
       SMP AL-IRSYAD SURABAYA - Berintegritas dan Berprestasi
     </footer>
@@ -471,7 +491,6 @@
     <header class="bg-[#0B4D3B] text-white sticky top-0 z-30 shadow-md">
       <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <!-- LOGO YPAS-SMP DI HEADER MODE GURU -->
           <div class="w-11 h-11 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-sm">
             <img src="logo-ypas-smp.png" alt="Logo YPAS-SMP"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -500,7 +519,6 @@
             <select id="selectPeriodeGuru" onchange="loadKelasGuruData()" class="bg-transparent text-xs font-bold text-white outline-none cursor-pointer"></select>
           </div>
 
-          <!-- Tombol SSO SIAPTKA Otomatis Mode Guru -->
           <a id="btnSiaptkaGuru" href="#" target="_blank"
             class="bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold text-xs px-4 py-2 rounded-xl transition flex items-center gap-1.5 shadow-sm">
             <i data-lucide="rocket" class="w-3.5 h-3.5"></i>
@@ -554,8 +572,8 @@
       <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div class="px-6 py-4 bg-[#FAFCFB] border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="font-bold text-sm text-slate-900">Daftar Siswa & Status Umpan Balik Orang Tua</h3>
-            <p class="text-xs text-slate-500">Kirim pengingat kepada wali murid yang belum membuka rapor atau balas catatan mereka.</p>
+            <h3 class="font-bold text-sm text-slate-900">Daftar Siswa & Distribusi Laporan via WhatsApp</h3>
+            <p class="text-xs text-slate-500">Kirim rilis perdana laporan atau pengingat langsung ke WhatsApp Wali Murid beserta link & NISN siswa.</p>
           </div>
           <div class="flex gap-1.5 text-xs">
             <button onclick="filterTabelGuru('semua')" id="flt-semua" class="flt-btn px-3 py-1.5 rounded-lg font-bold bg-[#0B4D3B] text-white">Semua</button>
@@ -564,12 +582,32 @@
           </div>
         </div>
 
-        <div id="loadingGuruBox" class="hidden p-10 text-center">
-          <div class="inline-block w-7 h-7 border-4 border-[#0B4D3B] border-t-transparent rounded-full animate-spin mb-2"></div>
-          <p class="text-xs text-slate-500">Memuat data siswa kelas ampuannya...</p>
+        <!-- SKELETON LOADING GURU -->
+        <div id="loadingGuruBox" class="hidden p-6 space-y-3 animate-pulse">
+          <div class="flex items-center justify-center gap-2 text-xs font-bold text-[#0B4D3B] pb-2">
+            <span class="w-4 h-4 border-2 border-[#0B4D3B] border-t-transparent rounded-full animate-spin"></span>
+            <span>Memuat daftar siswa & status laporan kelas...</span>
+          </div>
+          <div class="h-10 bg-slate-100 rounded-xl"></div>
+          <div class="h-10 bg-slate-100 rounded-xl"></div>
+          <div class="h-10 bg-slate-100 rounded-xl"></div>
         </div>
 
-        <div class="overflow-x-auto">
+        <!-- ERROR / TIMEOUT PANEL GURU DENGAN TOMBOL MUAT ULANG DATA -->
+        <div id="errorGuruBox" class="hidden p-8 text-center space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
+            <i data-lucide="wifi-off" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-bold text-sm text-slate-900">Gagal Memuat Daftar Siswa</h4>
+          <p id="errorGuruMsg" class="text-xs text-slate-500">Koneksi internet sedang melambat. Silakan muat ulang data.</p>
+          <button type="button" onclick="loadKelasGuruData()"
+            class="inline-flex items-center gap-2 bg-[#0B4D3B] hover:bg-[#073629] text-white font-bold text-xs px-4 py-2 rounded-xl shadow transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>Muat Ulang Data</span>
+          </button>
+        </div>
+
+        <div id="tableGuruWrapper" class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="bg-[#DCFCE7] text-[#0B4D3B] border-b border-[#15803D]/20">
@@ -578,7 +616,7 @@
                 <th class="py-3 px-3 font-bold text-center">Rerata / Rank</th>
                 <th class="py-3 px-3 font-bold">Status Wali Murid</th>
                 <th class="py-3 px-4 font-bold">Pesan Orang Tua & Balasan Guru</th>
-                <th class="py-3 px-4 font-bold text-right">Aksi</th>
+                <th class="py-3 px-4 font-bold text-right">Aksi Komunikasi (WA & Portal)</th>
               </tr>
             </thead>
             <tbody id="tbodySiswaGuru" class="divide-y divide-slate-100"></tbody>
@@ -587,17 +625,19 @@
       </section>
     </main>
 
-    <!-- FOOTER DASHBOARD GURU -->
     <footer class="bg-white border-t border-slate-200/80 py-4 text-center text-xs font-bold text-[#0B4D3B]">
       SMP AL-IRSYAD SURABAYA - Berintegritas dan Berprestasi
     </footer>
   </div>
 
-  <!-- ================= MODAL BALAS / KIRIM PENGINGAT GURU ================= -->
+  <!-- ================= MODAL KIRIM WA RILIS / PENGINGAT / BALASAN GURU ================= -->
   <div id="modalFeedbackGuru" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden">
       <div class="bg-[#0B4D3B] px-6 py-4 text-white flex items-center justify-between">
-        <h3 id="modalGuruTitle" class="font-bold text-sm">Kirim Feedback / Pengingat Wali Murid</h3>
+        <div class="flex items-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4 text-[#DCFCE7]"></i>
+          <h3 id="modalGuruTitle" class="font-bold text-sm">Kirim Pesan ke Wali Murid</h3>
+        </div>
         <button onclick="tutupModalGuru()" class="p-1 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form onsubmit="submitFeedbackGuru(event)" class="p-6 space-y-4 text-xs">
@@ -607,18 +647,29 @@
           <p id="mgPesanOrtu" class="text-slate-700 italic pt-1"></p>
         </div>
 
-        <div>
-          <label class="block font-bold text-slate-700 mb-1.5">Pesan Feedback / Pengingat dari Wali Kelas & Musyrif</label>
-          <textarea id="mgInputPesan" rows="3" required
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-[#0B4D3B]"
-            placeholder="Tuliskan pengingat atau tanggapan untuk orang tua..."></textarea>
+        <div id="mgBoxNoWa" class="hidden">
+          <label class="block font-bold text-slate-700 mb-1">Nomor WhatsApp Wali Murid (Opsional jika langsung pilih kontak di WA)</label>
+          <input type="text" id="mgInputNoWa" placeholder="Contoh: 081234567890"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-[#0B4D3B] font-semibold">
         </div>
 
-        <div class="flex justify-end gap-2 pt-2">
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="font-bold text-slate-700">Isi Pesan Kustom (Otomatis memuat Link ATSAR & NISN)</label>
+            <button type="button" onclick="salinPesanGuru()" class="text-[11px] font-bold text-[#0B4D3B] hover:underline flex items-center gap-1">
+              <i data-lucide="copy" class="w-3 h-3"></i> Salin Teks
+            </button>
+          </div>
+          <textarea id="mgInputPesan" rows="6" required
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-[#0B4D3B] leading-relaxed"
+            placeholder="Tuliskan pesan untuk orang tua..."></textarea>
+        </div>
+
+        <div class="flex flex-wrap justify-end gap-2 pt-2">
           <button type="button" onclick="tutupModalGuru()" class="px-4 py-2.5 rounded-xl font-bold text-slate-600 hover:bg-slate-100">Batal</button>
           <button type="submit" id="btnSubmitGuru" class="bg-[#0B4D3B] hover:bg-[#073629] text-white font-bold px-5 py-2.5 rounded-xl shadow flex items-center gap-1.5">
             <i data-lucide="send" class="w-3.5 h-3.5"></i>
-            <span>Kirim ke Portal Wali Murid</span>
+            <span id="btnSubmitGuruText">Kirim & Buka WhatsApp</span>
           </button>
         </div>
       </form>
@@ -631,7 +682,7 @@
       <div class="bg-[#0B4D3B] px-6 py-4 text-white flex items-center justify-between no-print">
         <div class="flex items-center gap-2.5">
           <i data-lucide="file-check-2" class="w-5 h-5 text-[#DCFCE7]"></i>
-          <span class="font-bold text-sm">Pratinjau Cetak Laporan Bulanan (Format PDF)</span>
+          <span class="font-bold text-sm">Pratinjau Cetak Laporan Bulanan (Format Folio/PDF)</span>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="cetakRaporPdf()" class="bg-[#DCFCE7] hover:bg-white text-[#0B4D3B] font-extrabold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 transition">
@@ -710,14 +761,28 @@
   <script>
     // ================= KONFIGURASI API BACKEND APPS SCRIPT ATSAR =================
     const API_ATSAR_URL = "https://script.google.com/macros/s/AKfycbza7yd8TkPkpH1GwhRYquZMtJ-lRIM4HAI16WV1I9eBjTm3mmCW3ms7YjAYRtDp4J_R/exec";
+    const PORTAL_ATSAR_PUBLIC_URL = window.location.origin + window.location.pathname;
 
-    async function callAtsarApi(action, paramsObj = {}) {
-      const query = new URLSearchParams({ action, ...paramsObj });
-      const res = await fetch(`${API_ATSAR_URL}?${query.toString()}`);
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status} saat menghubungi server ATSAR.`);
+    async function callAtsarApi(action, paramsObj = {}, timeoutMs = 15000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const query = new URLSearchParams({ action, ...paramsObj });
+        const res = await fetch(`${API_ATSAR_URL}?${query.toString()}`, {
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status} saat menghubungi server ATSAR.`);
+        }
+        return await res.json();
+      } catch (err) {
+        clearTimeout(timer);
+        if (err.name === 'AbortError') {
+          throw new Error('Waktu tunggu koneksi habis (koneksi internet lambat). Silakan muat ulang data.');
+        }
+        throw err;
       }
-      return await res.json();
     }
 
     lucide.createIcons();
@@ -810,9 +875,27 @@
         document.getElementById('btnLoginText').innerText = LOGIN_ROLE === 'wali'
           ? 'Masuk ke Portal Wali Murid'
           : 'Masuk sebagai Guru / Musyrif';
-        document.getElementById('loginAlertText').innerText = 'Gagal terhubung ke server ATSAR: ' + err.message;
+        document.getElementById('loginAlertText').innerText = err.message;
         alertBox.classList.remove('hidden');
       }
+    }
+
+    // ==================== HELPER WHATSAPP ====================
+    function formatNomorWaIndonesia(rawPhone) {
+      let digits = String(rawPhone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+      else if (digits.startsWith('8')) digits = '62' + digits;
+      return digits;
+    }
+
+    function bukaWhatsAppDenganPesan(noWaRaw, pesanTeks) {
+      const phone = formatNomorWaIndonesia(noWaRaw);
+      const encodedText = encodeURIComponent(pesanTeks);
+      const waUrl = phone
+        ? `https://wa.me/${phone}?text=${encodedText}`
+        : `https://api.whatsapp.com/send?text=${encodedText}`;
+      window.open(waUrl, '_blank');
     }
 
     // ==================== INISIALISASI DASHBOARD GURU / MUSYRIF ====================
@@ -858,6 +941,9 @@
       if (!rombel || !idPeriode) return;
 
       document.getElementById('loadingGuruBox').classList.remove('hidden');
+      document.getElementById('errorGuruBox').classList.add('hidden');
+      document.getElementById('tableGuruWrapper').classList.add('hidden');
+
       try {
         const res = await callAtsarApi('get_kelas_guru', {
           nipa: STATE.profilGuru.nipa,
@@ -867,7 +953,9 @@
         document.getElementById('loadingGuruBox').classList.add('hidden');
 
         if (!res.success) {
-          alert(res.message);
+          document.getElementById('errorGuruMsg').innerText = res.message || 'Gagal memuat data siswa.';
+          document.getElementById('errorGuruBox').classList.remove('hidden');
+          lucide.createIcons();
           return;
         }
         STATE.siswaKelasGuru = res.siswaList;
@@ -875,11 +963,14 @@
         document.getElementById('guruStatSudah').innerText = res.ringkasan.sudahBaca;
         document.getElementById('guruStatBelum').innerText = res.ringkasan.belumBaca;
         document.getElementById('guruStatBalas').innerText = res.ringkasan.perluBalasan;
+        document.getElementById('tableGuruWrapper').classList.remove('hidden');
         renderTabelSiswaGuru();
         lucide.createIcons();
       } catch (err) {
         document.getElementById('loadingGuruBox').classList.add('hidden');
-        alert('Gagal memuat data kelas: ' + err.message);
+        document.getElementById('errorGuruMsg').innerText = err.message;
+        document.getElementById('errorGuruBox').classList.remove('hidden');
+        lucide.createIcons();
       }
     }
 
@@ -930,8 +1021,22 @@
 
         const siswaJsonSafe = JSON.stringify(s).replace(/'/g, "&apos;");
         const tombolAksi = sudahBaca
-          ? `<button onclick='bukaModalFeedbackGuru(${siswaJsonSafe}, "balasan")' class="px-3 py-1.5 rounded-xl bg-[#0B4D3B] hover:bg-[#073629] text-white font-bold text-[11px]">Balas Ortu</button>`
-          : `<button onclick='bukaModalFeedbackGuru(${siswaJsonSafe}, "pengingat")' class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px]">Kirim Pengingat</button>`;
+          ? `<div class="inline-flex flex-wrap justify-end gap-1.5">
+               <button onclick='bukaModalFeedbackGuru(${siswaJsonSafe}, "rilis_wa")' title="Kirim ulang informasi akses portal ke WA" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#0B4D3B] border border-[#0B4D3B]/20 font-bold text-[11px] inline-flex items-center gap-1">
+                 <i data-lucide="share-2" class="w-3 h-3"></i> Info WA
+               </button>
+               <button onclick='bukaModalFeedbackGuru(${siswaJsonSafe}, "balasan")' class="px-3 py-1.5 rounded-xl bg-[#0B4D3B] hover:bg-[#073629] text-white font-bold text-[11px]">
+                 Balas Ortu
+               </button>
+             </div>`
+          : `<div class="inline-flex flex-wrap justify-end gap-1.5">
+               <button onclick='bukaModalFeedbackGuru(${siswaJsonSafe}, "rilis_wa")' class="px-2.5 py-1.5 rounded-xl bg-[#15803D] hover:bg-[#0B4D3B] text-white font-bold text-[11px] inline-flex items-center gap-1">
+                 <i data-lucide="send" class="w-3 h-3"></i> Rilis WA
+               </button>
+               <button onclick='bukaModalFeedbackGuru(${siswaJsonSafe}, "pengingat")' class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px] inline-flex items-center gap-1">
+                 <i data-lucide="bell-ring" class="w-3 h-3"></i> Ingatkan WA
+               </button>
+             </div>`;
 
         tbody.innerHTML += `
           <tr class="hover:bg-[#FAFCFB] transition">
@@ -949,24 +1054,72 @@
             <td class="py-3.5 px-4 text-right">${tombolAksi}</td>
           </tr>`;
       });
+      lucide.createIcons();
     }
 
     function bukaModalFeedbackGuru(siswaObj, tipe) {
       STATE.targetSiswaModal = { siswa: siswaObj, tipe: tipe };
-      document.getElementById('modalGuruTitle').innerText = tipe === 'pengingat'
-        ? 'Kirim Pengingat ke Wali Murid'
-        : 'Balas Umpan Balik Wali Murid';
-      document.getElementById('mgNamaSiswa').innerText = `${siswaObj.nama} (Kelas ${siswaObj.rombel})`;
-      document.getElementById('mgStatusInfo').innerText = tipe === 'pengingat'
-        ? 'Status: Wali murid belum mengonfirmasi laporan bulan ini.'
-        : `Dikirim pada: ${siswaObj.feedback?.timestamp || '-'}`;
-      document.getElementById('mgPesanOrtu').innerText = tipe === 'balasan'
-        ? `"${siswaObj.feedback?.pesan || ''}"`
-        : '';
+      const selPeriode = document.getElementById('selectPeriodeGuru');
+      const namaPeriode = selPeriode.options[selPeriode.selectedIndex]?.text || 'Periode Aktif';
+      const noWaTersedia = siswaObj.noWaOrtu || siswaObj.noHp || siswaObj.waOrtu || '';
 
-      document.getElementById('mgInputPesan').value = tipe === 'pengingat'
-        ? `Assalamu'alaikum Bapak/Ibu Wali dari ${siswaObj.nama}, mohon berkenan mengecek Laporan Perkembangan Akademik & ATSAR ananda periode ini di Portal ATSAR SMP Al-Irsyad Surabaya. Jazakumullah khairan.`
-        : '';
+      const boxNoWa = document.getElementById('mgBoxNoWa');
+      const inputNoWa = document.getElementById('mgInputNoWa');
+      inputNoWa.value = noWaTersedia;
+
+      document.getElementById('mgNamaSiswa').innerText = `${siswaObj.nama} (Kelas ${siswaObj.rombel})`;
+
+      if (tipe === 'rilis_wa') {
+        document.getElementById('modalGuruTitle').innerText = 'Kirim Rilis Laporan Perdana via WhatsApp';
+        document.getElementById('mgStatusInfo').innerText = `Periode: ${namaPeriode} • Username NISN: ${siswaObj.nisn}`;
+        document.getElementById('mgPesanOrtu').innerText = '';
+        boxNoWa.classList.remove('hidden');
+        document.getElementById('btnSubmitGuruText').innerText = 'Buka & Kirim via WhatsApp';
+
+        document.getElementById('mgInputPesan').value =
+`Assalamu'alaikum Warahmatullahi Wabarakatuh.
+
+Yth. Bapak/Ibu Wali Murid dari ananda *${siswaObj.nama}* (Kelas ${siswaObj.rombel}),
+Alhamdulillah, Laporan Perkembangan Akademik & Pembiasaan Karakter (ATSAR) periode *${namaPeriode}* telah terbit.
+
+Silakan mengakses laporan ananda melalui tautan resmi berikut:
+🔗 Link Portal ATSAR: ${PORTAL_ATSAR_PUBLIC_URL}
+👤 Username (NISN): *${siswaObj.nisn}*
+🔑 PIN Akses: 8 digit Tanggal Lahir ananda (DDMMYYYY)
+
+Mohon kesediaan Bapak/Ibu untuk menyimak capaian ananda serta mengisi kolom *Umpan Balik Orang Tua* di portal tersebut sebagai sinergi pendampingan sekolah dan rumah.
+
+Jazakumullah khairan katsiran.
+Hormat kami,
+*${STATE.profilGuru.nama}*
+SMP Al-Irsyad Surabaya`;
+      } else if (tipe === 'pengingat') {
+        document.getElementById('modalGuruTitle').innerText = 'Kirim Pengingat Rapor via WhatsApp';
+        document.getElementById('mgStatusInfo').innerText = 'Status: Wali murid belum mengonfirmasi laporan periode ini.';
+        document.getElementById('mgPesanOrtu').innerText = '';
+        boxNoWa.classList.remove('hidden');
+        document.getElementById('btnSubmitGuruText').innerText = 'Catat & Kirim Pengingat WA';
+
+        document.getElementById('mgInputPesan').value =
+`Assalamu'alaikum Warahmatullahi Wabarakatuh.
+
+Bapak/Ibu Wali dari ananda *${siswaObj.nama}* (Kelas ${siswaObj.rombel}), mengingatkan kembali dengan hormat agar berkenan memeriksa dan mengonfirmasi Laporan Perkembangan Belajar & Ibadah (ATSAR) periode *${namaPeriode}*.
+
+🔗 Link Portal ATSAR: ${PORTAL_ATSAR_PUBLIC_URL}
+👤 Username (NISN): *${siswaObj.nisn}*
+🔑 PIN: Tanggal lahir ananda (DDMMYYYY)
+
+Terima kasih atas perhatian dan kerja sama Bapak/Ibu.
+Wassalamu'alaikum Warahmatullahi Wabarakatuh.
+*${STATE.profilGuru.nama}*`;
+      } else {
+        document.getElementById('modalGuruTitle').innerText = 'Balas Umpan Balik Wali Murid';
+        document.getElementById('mgStatusInfo').innerText = `Dikirim pada: ${siswaObj.feedback?.timestamp || '-'}`;
+        document.getElementById('mgPesanOrtu').innerText = `"${siswaObj.feedback?.pesan || ''}"`;
+        boxNoWa.classList.add('hidden');
+        document.getElementById('btnSubmitGuruText').innerText = 'Kirim Balasan ke Portal';
+        document.getElementById('mgInputPesan').value = '';
+      }
 
       document.getElementById('modalFeedbackGuru').classList.remove('hidden');
       lucide.createIcons();
@@ -976,13 +1129,31 @@
       document.getElementById('modalFeedbackGuru').classList.add('hidden');
     }
 
+    function salinPesanGuru() {
+      const txt = document.getElementById('mgInputPesan').value;
+      navigator.clipboard?.writeText(txt);
+      alert('Teks pesan berhasil disalin.');
+    }
+
     async function submitFeedbackGuru(e) {
       e.preventDefault();
       if (!STATE.targetSiswaModal) return;
+
+      const s = STATE.targetSiswaModal.siswa;
+      const tipe = STATE.targetSiswaModal.tipe;
+      const pesanTeks = document.getElementById('mgInputPesan').value;
+      const noWaManual = document.getElementById('mgInputNoWa').value.trim();
+
+      // Jika rilis_wa, langsung buka WhatsApp tanpa wajib menunggu simpan ke sheet feedback
+      if (tipe === 'rilis_wa') {
+        bukaWhatsAppDenganPesan(noWaManual, pesanTeks);
+        tutupModalGuru();
+        return;
+      }
+
       const btn = document.getElementById('btnSubmitGuru');
       btn.disabled = true;
 
-      const s = STATE.targetSiswaModal.siswa;
       try {
         const res = await callAtsarApi('simpan_fb_guru', {
           idPeriode: document.getElementById('selectPeriodeGuru').value,
@@ -991,10 +1162,15 @@
           nisn: s.nisn,
           namaSiswa: s.nama,
           namaGuru: STATE.profilGuru.nama,
-          tipe: STATE.targetSiswaModal.tipe,
-          pesanGuru: document.getElementById('mgInputPesan').value
+          tipe: tipe,
+          pesanGuru: pesanTeks
         });
         btn.disabled = false;
+
+        if (tipe === 'pengingat') {
+          bukaWhatsAppDenganPesan(noWaManual, pesanTeks);
+        }
+
         if (res.success) {
           tutupModalGuru();
           loadKelasGuruData();
@@ -1003,6 +1179,11 @@
         }
       } catch (err) {
         btn.disabled = false;
+        if (tipe === 'pengingat') {
+          bukaWhatsAppDenganPesan(noWaManual, pesanTeks);
+          tutupModalGuru();
+          return;
+        }
         alert('Gagal mengirim feedback: ' + err.message);
       }
     }
@@ -1087,6 +1268,9 @@
       document.getElementById('txtPeriodeAktifBox').innerText = `${namaPeriodeTeks} • TA ${STATE.profilAktif.tahunAjaran}`;
 
       document.getElementById('loadingBox').classList.remove('hidden');
+      document.getElementById('errorWaliBox').classList.add('hidden');
+      document.getElementById('waliTabsContainer').classList.add('hidden');
+
       try {
         const res = await callAtsarApi('get_laporan', {
           nisn: STATE.profilAktif.nisn,
@@ -1095,30 +1279,80 @@
         document.getElementById('loadingBox').classList.add('hidden');
 
         if (!res.success || !res.laporan) {
-          alert('Data detail untuk periode ini belum disinkronkan oleh admin.');
+          document.getElementById('errorWaliMsg').innerText = 'Data detail untuk periode ini belum disinkronkan oleh admin atau koneksi sedang terganggu.';
+          document.getElementById('errorWaliBox').classList.remove('hidden');
+          lucide.createIcons();
           return;
         }
         STATE.laporanAktif = res.laporan;
+        document.getElementById('waliTabsContainer').classList.remove('hidden');
         renderAll(res.laporan, res.umpanBalik, res.trenHistoris || []);
         lucide.createIcons();
       } catch (err) {
         document.getElementById('loadingBox').classList.add('hidden');
-        alert('Gagal memuat laporan siswa: ' + err.message);
+        document.getElementById('errorWaliMsg').innerText = err.message;
+        document.getElementById('errorWaliBox').classList.remove('hidden');
+        lucide.createIcons();
       }
     }
 
+    // ==================== PREDIKAT & NARASI PEMBINAAN EDUKATIF (ATSAR) ====================
     function getPredikatAspekA(val) {
-      if (val < 52) return { text: 'Tidak Pernah', badge: 'bg-rose-50 text-rose-700 border-rose-200' };
-      if (val < 75) return { text: 'Jarang', badge: 'bg-amber-50 text-amber-700 border-amber-200' };
-      if (val < 97) return { text: 'Sering', badge: 'bg-blue-50 text-blue-700 border-blue-200' };
-      return { text: 'Selalu', badge: 'bg-[#DCFCE7] text-[#15803D] border-[#15803D]/25' };
+      if (val < 52) {
+        return {
+          text: 'Perlu Pendampingan',
+          narasi: 'memerlukan pendampingan dan motivasi bersama untuk membiasakan',
+          badge: 'bg-amber-50 text-amber-800 border-amber-200'
+        };
+      }
+      if (val < 75) {
+        return {
+          text: 'Mulai Terbiasa',
+          narasi: 'mulai menunjukkan usaha dan perlu penguatan konsistensi dalam',
+          badge: 'bg-sky-50 text-sky-700 border-sky-200'
+        };
+      }
+      if (val < 97) {
+        return {
+          text: 'Terbiasa Baik',
+          narasi: 'telah terbiasa dengan baik melaksanakan',
+          badge: 'bg-blue-50 text-blue-700 border-blue-200'
+        };
+      }
+      return {
+        text: 'Istiqomah',
+        narasi: 'istiqomah dan sangat baik menjaga',
+        badge: 'bg-[#DCFCE7] text-[#15803D] border-[#15803D]/25'
+      };
     }
 
     function getPredikatAspekBCD(val) {
-      if (val === 0) return { text: 'Tidak Pernah', badge: 'bg-rose-50 text-rose-700 border-rose-200' };
-      if (val < 53) return { text: 'Jarang', badge: 'bg-amber-50 text-amber-700 border-amber-200' };
-      if (val < 94) return { text: 'Sering', badge: 'bg-blue-50 text-blue-700 border-blue-200' };
-      return { text: 'Selalu', badge: 'bg-[#DCFCE7] text-[#15803D] border-[#15803D]/25' };
+      if (val === 0) {
+        return {
+          text: 'Pendampingan Awal',
+          narasi: 'memerlukan bimbingan awal dan keteladanan bersama dalam',
+          badge: 'bg-amber-50 text-amber-800 border-amber-200'
+        };
+      }
+      if (val < 53) {
+        return {
+          text: 'Tahap Pembiasaan',
+          narasi: 'sedang dalam tahap pembiasaan dan terus dimotivasi untuk',
+          badge: 'bg-sky-50 text-sky-700 border-sky-200'
+        };
+      }
+      if (val < 94) {
+        return {
+          text: 'Terbiasa Baik',
+          narasi: 'telah terbiasa dengan baik dalam',
+          badge: 'bg-blue-50 text-blue-700 border-blue-200'
+        };
+      }
+      return {
+        text: 'Istiqomah',
+        narasi: 'istiqomah dan menunjukkan keteladanan dalam',
+        badge: 'bg-[#DCFCE7] text-[#15803D] border-[#15803D]/25'
+      };
     }
 
     function deteksiKolomAktif(mapelList) {
@@ -1161,7 +1395,7 @@
       const sw = ats.sholatWajib || {};
       const avgSw = Math.round(((sw.shubuh||0) + (sw.dhuhur||0) + (sw.ashar||0) + (sw.maghrib||0) + (sw.isya||0)) / 5);
       const predSw = getPredikatAspekA(avgSw);
-      document.getElementById('kpiAtsarPredikat').innerText = avgSw > 0 ? predSw.text.toUpperCase() : 'BELUM INPUT';
+      document.getElementById('kpiAtsarPredikat').innerText = avgSw > 0 ? predSw.text : 'Belum Terdata';
       document.getElementById('kpiAtsarPersen').innerText = avgSw + '%';
 
       const cat = ak.catatanWalas || 'Pertahankan semangat belajar dan pembiasaan ibadah yang baik.';
@@ -1215,45 +1449,44 @@
         { label: 'D. Peduli & Mandiri di Rumah', val: avgPm, pred: getPredikatAspekBCD(avgPm).text }
       ];
       document.getElementById('ringkasanAtsarList').innerHTML = ringkasanAtsar.map(r => `
-        <div class="flex justify-between items-center">
+        <div class="flex justify-between items-center gap-2">
           <span class="text-slate-600 font-medium">${r.label}</span>
-          <span class="font-extrabold text-[#15803D]">${r.val}% (${r.pred})</span>
+          <span class="font-extrabold text-[#15803D] text-right">${r.val}% (${r.pred})</span>
         </div>`
       ).join('');
 
       renderAtsarDeskripsi('listSholatWajib', 'A', namaPanggilan, [
-        { label: 'Sholat Shubuh', val: sw.shubuh || 0, frase: "sholat shubuh berjama'ah" },
-        { label: 'Sholat Dhuhur', val: sw.dhuhur || 0, frase: "sholat dhuhur berjama'ah" },
-        { label: 'Sholat Ashar', val: sw.ashar || 0, frase: "sholat ashar berjama'ah" },
-        { label: 'Sholat Maghrib', val: sw.maghrib || 0, frase: "sholat maghrib berjama'ah" },
-        { label: 'Sholat Isya\'', val: sw.isya || 0, frase: "sholat isya' berjama'ah" }
+        { label: 'Sholat Shubuh', val: sw.shubuh || 0, frase: "sholat Shubuh berjama'ah" },
+        { label: 'Sholat Dhuhur', val: sw.dhuhur || 0, frase: "sholat Dhuhur berjama'ah" },
+        { label: 'Sholat Ashar', val: sw.ashar || 0, frase: "sholat Ashar berjama'ah" },
+        { label: 'Sholat Maghrib', val: sw.maghrib || 0, frase: "sholat Maghrib berjama'ah" },
+        { label: 'Sholat Isya\'', val: sw.isya || 0, frase: "sholat Isya' berjama'ah" }
       ]);
 
       renderAtsarDeskripsi('listIbadahSunnah', 'B', namaPanggilan, [
         { label: 'Berdzikir Setelah Sholat Fardhu', val: ib.dzikir || 0, frase: "berdzikir setelah sholat fardhu" },
-        { label: 'Mendoakan Orang Tua', val: ib.doaOrtu || 0, frase: "mendo'akan orang tua" },
-        { label: 'Sholat Dhuha', val: ib.dhuha || 0, frase: "sholat dhuha" },
-        { label: 'Sholat Tahajud', val: ib.tahajud || 0, frase: "sholat tahajjud" },
-        { label: 'Tilawah Al-Qur\'an', val: ib.tilawah || 0, frase: "tilawah Al-Qur'an harian" }
+        { label: 'Mendoakan Orang Tua', val: ib.doaOrtu || 0, frase: "mendo'akan kedua orang tua" },
+        { label: 'Sholat Dhuha', val: ib.dhuha || 0, frase: "melaksanakan sholat Dhuha" },
+        { label: 'Sholat Tahajud', val: ib.tahajud || 0, frase: "melaksanakan sholat Tahajjud" },
+        { label: 'Tilawah Al-Qur\'an', val: ib.tilawah || 0, frase: "membiasakan tilawah Al-Qur'an harian" }
       ]);
 
       renderAtsarDeskripsi('listAkhlaq', 'C', namaPanggilan, [
-        { label: 'Melakukan 3S (Senyum, Salam, Salim)', val: akh.senyumSalam || 0, frase: "melakukan 3S (Senyum, Salam, Salim)" },
-        { label: 'Mengatasi Emosi Negatif / Rasa Malas', val: akh.kontrolEmosi || 0, frase: "bisa mengatasi emosi negatif / rasa malas / kesulitan" },
-        { label: 'Membantu Orang Tua', val: akh.bantuOrtu || 0, frase: "membantu orang tua di rumah" },
-        { label: 'Menutup Aurat', val: akh.menutupAurat || 0, frase: "menutup aurat dengan baik" }
+        { label: 'Melakukan 3S (Senyum, Salam, Salim)', val: akh.senyumSalam || 0, frase: "membiasakan budaya 3S (Senyum, Salam, Salim)" },
+        { label: 'Mengatasi Emosi Negatif / Rasa Malas', val: akh.kontrolEmosi || 0, frase: "mengelola emosi serta menjaga semangat belajar" },
+        { label: 'Membantu Orang Tua', val: akh.bantuOrtu || 0, frase: "membantu meringankan pekerjaan orang tua di rumah" },
+        { label: 'Menutup Aurat', val: akh.menutupAurat || 0, frase: "menjaga adab berpakaian dan menutup aurat" }
       ]);
 
       renderAtsarDeskripsi('listMandiri', 'D', namaPanggilan, [
-        { label: 'Peduli Lingkungan & Merapikan Barang', val: pm.peduliLingkungan || 0, frase: "memiliki kepedulian terhadap lingkungan dan merapikan barang" },
-        { label: 'Aktivitas Mandiri di Rumah', val: pm.mandiri || 0, frase: "melakukan aktivitas secara mandiri di rumah" }
+        { label: 'Peduli Lingkungan & Merapikan Barang', val: pm.peduliLingkungan || 0, frase: "menjaga kerapian barang pribadi serta peduli lingkungan" },
+        { label: 'Aktivitas Mandiri di Rumah', val: pm.mandiri || 0, frase: "menjalankan tanggung jawab harian secara mandiri" }
       ]);
 
       document.getElementById('txtPrestasi').innerText = (!ats.prestasi || ats.prestasi === '-') ? 'Belum ada catatan prestasi khusus bulan ini.' : ats.prestasi;
       document.getElementById('txtPelanggaran').innerText = (!ats.pelanggaran || ats.pelanggaran === '-') ? '✓ Nihil (Tidak ada catatan pelanggaran tata tertib).' : ats.pelanggaran;
       document.getElementById('txtKeterlambatan').innerText = (!ats.keterlambatan || ats.keterlambatan === '-') ? '0 Kali Terlambat (Hadir tepat waktu).' : ats.keterlambatan;
 
-      // Feedback & Pengingat dari Guru
       const kpiFb = document.getElementById('kpiFbBadge');
       const dotFb = document.getElementById('dotFb');
       const boxFb = document.getElementById('riwayatFbBox');
@@ -1292,7 +1525,7 @@
       const container = document.getElementById(elId);
       container.innerHTML = items.map(item => {
         const info = aspek === 'A' ? getPredikatAspekA(item.val) : getPredikatAspekBCD(item.val);
-        const kalimatDeskripsi = `Ananda ${namaSiswa} <strong>${info.text}</strong> ${item.frase}.`;
+        const kalimatDeskripsi = `Ananda ${namaSiswa} <strong>${info.narasi}</strong> ${item.frase}.`;
         return `
           <div class="p-3.5 rounded-2xl bg-[#FAFCFB] border border-slate-200/70 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
@@ -1393,7 +1626,6 @@
       document.getElementById('pdfTtdWalas').innerText = profil.waliKelas || '-';
       document.getElementById('pdfTanggalCetak').innerText = `Surabaya, ${namaPeriode}`;
 
-      // Tampilkan QR Code Tanda Tangan Wali Kelas jika tersedia dari folder Drive
       const imgQr = document.getElementById('pdfQrWalas');
       const phQr = document.getElementById('pdfQrPlaceholder');
       if (lap.qrWaliKelasUrl) {
@@ -1435,11 +1667,16 @@
       const pm = ats.peduliMandiri || {};
       const avgPm = Math.round(((pm.peduliLingkungan||0) + (pm.mandiri||0)) / 2);
 
+      const infoA = getPredikatAspekA(avgSw);
+      const infoB = getPredikatAspekBCD(avgIb);
+      const infoC = getPredikatAspekBCD(avgAkh);
+      const infoD = getPredikatAspekBCD(avgPm);
+
       const dimensiAtsar = [
-        { judul: 'A. Sholat Wajib 5 Waktu (Berjama\'ah)', val: avgSw, pred: getPredikatAspekA(avgSw).text, ket: `Ananda ${profil.nama} ${getPredikatAspekA(avgSw).text.toLowerCase()} melaksanakan sholat wajib berjama'ah.` },
-        { judul: 'B. Dzikir, Doa, Sholat Sunnah & Tilawah', val: avgIb, pred: getPredikatAspekBCD(avgIb).text, ket: `Ananda ${profil.nama} ${getPredikatAspekBCD(avgIb).text.toLowerCase()} membiasakan dzikir, doa, dan tilawah harian.` },
-        { judul: 'C. Akhlaq Mulia di Rumah', val: avgAkh, pred: getPredikatAspekBCD(avgAkh).text, ket: `Ananda ${profil.nama} ${getPredikatAspekBCD(avgAkh).text.toLowerCase()} menerapkan adab 3S, membantu orang tua, dan menjaga aurat.` },
-        { judul: 'D. Peduli & Mandiri di Rumah', val: avgPm, pred: getPredikatAspekBCD(avgPm).text, ket: `Ananda ${profil.nama} ${getPredikatAspekBCD(avgPm).text.toLowerCase()} menunjukkan kepedulian lingkungan dan kemandirian di rumah.` }
+        { judul: 'A. Sholat Wajib 5 Waktu (Berjama\'ah)', val: avgSw, pred: infoA.text, ket: `Ananda ${profil.nama} ${infoA.narasi} sholat wajib berjama'ah 5 waktu.` },
+        { judul: 'B. Dzikir, Doa, Sholat Sunnah & Tilawah', val: avgIb, pred: infoB.text, ket: `Ananda ${profil.nama} ${infoB.narasi} membiasakan dzikir, doa, sholat sunnah, dan tilawah harian.` },
+        { judul: 'C. Akhlaq Mulia di Rumah', val: avgAkh, pred: infoC.text, ket: `Ananda ${profil.nama} ${infoC.narasi} menerapkan adab 3S, membantu orang tua, dan menjaga aurat.` },
+        { judul: 'D. Peduli & Mandiri di Rumah', val: avgPm, pred: infoD.text, ket: `Ananda ${profil.nama} ${infoD.narasi} menjaga kerapian lingkungan dan kemandirian di rumah.` }
       ];
 
       document.getElementById('pdfGridAtsar').innerHTML = dimensiAtsar.map(d => `
@@ -1464,7 +1701,6 @@
       const area = document.getElementById('printAreaModal');
       if (!area) return;
 
-      // Format hari, tanggal, dan jam unduhan real-time (WIB)
       const now = new Date();
       const hariTgl = now.toLocaleDateString('id-ID', {
         weekday: 'long',
@@ -1501,10 +1737,9 @@
           <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
           <style>
             @page {
-              size: 215mm 330mm; /* Folio / F4 */
-              margin: 15mm 15mm 15mm 20mm; /* Atas 1.5cm, Kanan 1.5cm, Bawah 1.5cm, Kiri 2cm */
+              size: 215mm 330mm;
+              margin: 15mm 15mm 15mm 20mm;
 
-              /* Pojok Kiri Atas: Identitas hari & jam download */
               @top-left {
                 content: "${teksUnduh}";
                 font-family: 'Plus Jakarta Sans', sans-serif;
@@ -1514,7 +1749,6 @@
                 padding-bottom: 3mm;
               }
 
-              /* Tengah Bawah: Identitas Sekolah */
               @bottom-center {
                 content: "SMP AL-IRSYAD SURABAYA — Berintegritas dan Berprestasi";
                 font-family: 'Plus Jakarta Sans', sans-serif;
@@ -1525,7 +1759,6 @@
                 padding-top: 3mm;
               }
 
-              /* Pojok Kanan Bawah: Nomor Halaman */
               @bottom-right {
                 content: "Halaman " counter(page) " dari " counter(pages);
                 font-family: 'Plus Jakarta Sans', sans-serif;
