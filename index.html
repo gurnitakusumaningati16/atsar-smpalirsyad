@@ -563,7 +563,11 @@
               Rombel Ampuan: <strong id="txtRombelGuruList" class="text-[#0B4D3B]">-</strong>
             </p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="badgeWaktuSinkronGuru" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span id="txtWaktuSinkronGuru">Memeriksa waktu update data...</span>
+            </span>
             <span class="px-3 py-1.5 rounded-xl bg-[#DCFCE7] text-[#15803D] text-xs font-bold">
               ✓ Terdeteksi Otomatis sebagai Akun Guru
             </span>
@@ -593,8 +597,8 @@
       <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div class="px-6 py-4 bg-[#FAFCFB] border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="font-bold text-sm text-slate-900">Daftar Siswa & Distribusi Laporan via WhatsApp</h3>
-            <p class="text-xs text-slate-500">Kirim rilis perdana laporan atau pengingat langsung ke WhatsApp Wali Murid beserta link & NISN siswa.</p>
+            <h3 class="font-bold text-sm text-slate-900">Daftar Siswa, Pratinjau Rapor PDF & Distribusi WhatsApp</h3>
+            <p class="text-xs text-slate-500">Lihat/cetak rapor PDF per siswa langsung atau kirim rilis laporan ke WhatsApp Wali Murid.</p>
           </div>
           <div class="flex gap-1.5 text-xs">
             <button onclick="filterTabelGuru('semua')" id="flt-semua" class="flt-btn px-3 py-1.5 rounded-lg font-bold bg-[#0B4D3B] text-white">Semua</button>
@@ -637,7 +641,7 @@
                 <th class="py-3 px-3 font-bold text-center">Capaian / Ketuntasan</th>
                 <th class="py-3 px-3 font-bold">Status Wali Murid</th>
                 <th class="py-3 px-4 font-bold">Pesan Orang Tua & Balasan Guru</th>
-                <th class="py-3 px-4 font-bold text-right">Aksi Komunikasi (WA & Portal)</th>
+                <th class="py-3 px-4 font-bold text-right">Aksi (Rapor PDF & Komunikasi WA)</th>
               </tr>
             </thead>
             <tbody id="tbodySiswaGuru" class="divide-y divide-slate-100"></tbody>
@@ -968,6 +972,11 @@
       document.getElementById('errorGuruBox').classList.add('hidden');
       document.getElementById('tableGuruWrapper').classList.add('hidden');
 
+      const badgeSync = document.getElementById('badgeWaktuSinkronGuru');
+      const txtSync = document.getElementById('txtWaktuSinkronGuru');
+      badgeSync.className = 'px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold inline-flex items-center gap-1.5';
+      txtSync.innerText = 'Memeriksa waktu update data...';
+
       try {
         const res = await callAtsarApi('get_kelas_guru', {
           nipa: STATE.profilGuru.nipa,
@@ -983,6 +992,15 @@
           return;
         }
         STATE.siswaKelasGuru = res.siswaList;
+
+        if (res.waktuSinkron) {
+          badgeSync.className = 'px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold inline-flex items-center gap-1.5';
+          txtSync.innerText = `Update Data Kurikulum: ${res.waktuSinkron} WIB`;
+        } else {
+          badgeSync.className = 'px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold inline-flex items-center gap-1.5';
+          txtSync.innerText = 'Data periode ini belum disinkronkan Kurikulum';
+        }
+
         document.getElementById('guruStatTotal').innerText = res.ringkasan.total;
         document.getElementById('guruStatSudah').innerText = res.ringkasan.sudahBaca;
         document.getElementById('guruStatBelum').innerText = res.ringkasan.belumBaca;
@@ -1044,8 +1062,15 @@
           : '';
 
         const siswaJsonSafe = JSON.stringify(s).replace(/'/g, "&apos;");
+        const btnLihatPdf = `
+          <button onclick='lihatRaporPdfSiswaGuru(${siswaJsonSafe}, this)' title="Pratinjau & Cetak Rapor PDF Siswa"
+            class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300/80 font-bold text-[11px] inline-flex items-center gap-1 transition">
+            <i data-lucide="file-text" class="w-3 h-3 text-[#0B4D3B]"></i><span>Rapor PDF</span>
+          </button>`;
+
         const tombolAksi = sudahBaca
           ? `<div class="inline-flex flex-wrap justify-end gap-1.5">
+               ${btnLihatPdf}
                <button onclick='bukaModalFeedbackGuru(${siswaJsonSafe}, "rilis_wa")' title="Kirim ulang informasi akses portal ke WA" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#0B4D3B] border border-[#0B4D3B]/20 font-bold text-[11px] inline-flex items-center gap-1">
                  <i data-lucide="share-2" class="w-3 h-3"></i> Info WA
                </button>
@@ -1054,6 +1079,7 @@
                </button>
              </div>`
           : `<div class="inline-flex flex-wrap justify-end gap-1.5">
+               ${btnLihatPdf}
                <button onclick='bukaModalFeedbackGuru(${siswaJsonSafe}, "rilis_wa")' class="px-2.5 py-1.5 rounded-xl bg-[#15803D] hover:bg-[#0B4D3B] text-white font-bold text-[11px] inline-flex items-center gap-1">
                  <i data-lucide="send" class="w-3 h-3"></i> Rilis WA
                </button>
@@ -1079,6 +1105,61 @@
           </tr>`;
       });
       lucide.createIcons();
+    }
+
+    // ==================== PRATINJAU RAPOR PDF LANGSUNG DARI MODE GURU ====================
+    async function lihatRaporPdfSiswaGuru(siswaObj, btnEl) {
+      const idPeriode = document.getElementById('selectPeriodeGuru').value;
+      const selPeriode = document.getElementById('selectPeriodeGuru');
+      const namaPeriode = selPeriode.options[selPeriode.selectedIndex]?.text || '';
+      if (!idPeriode || !siswaObj?.nisn) return;
+
+      const originalHtml = btnEl ? btnEl.innerHTML : '';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = `<span class="w-3 h-3 border-2 border-[#0B4D3B] border-t-transparent rounded-full animate-spin"></span><span>Memuat...</span>`;
+      }
+
+      try {
+        const res = await callAtsarApi('get_laporan', {
+          nisn: siswaObj.nisn,
+          periode: idPeriode
+        });
+
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = originalHtml;
+          lucide.createIcons();
+        }
+
+        if (!res.success || !res.laporan) {
+          alert(`Data laporan detail untuk ${siswaObj.nama} pada periode ini belum disinkronkan.`);
+          return;
+        }
+
+        const guru = STATE.profilGuru || {};
+        const walasRombelList = String(guru.walasRombel || '').split(',').map(r => r.trim().toUpperCase());
+        const isWalasKelasIni = walasRombelList.includes(String(siswaObj.rombel || '').trim().toUpperCase());
+
+        const profilSementara = {
+          nisn: siswaObj.nisn,
+          nama: siswaObj.nama,
+          rombel: siswaObj.rombel,
+          tahunAjaran: res.laporan.tahunAjaran || siswaObj.tahunAjaran || '-',
+          waliKelas: isWalasKelasIni ? guru.nama : `Wali Kelas ${siswaObj.rombel}`,
+          musyrif: (res.laporan.atsar && res.laporan.atsar.musyrif) || guru.nama || '-'
+        };
+
+        const kolomAktif = deteksiKolomAktif((res.laporan.akademik && res.laporan.akademik.mapel) || []);
+        renderIsiModalPdf(res.laporan, profilSementara, namaPeriode, kolomAktif);
+      } catch (err) {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = originalHtml;
+          lucide.createIcons();
+        }
+        alert('Gagal membuka pratinjau PDF: ' + err.message);
+      }
     }
 
     function bukaModalFeedbackGuru(siswaObj, tipe) {
@@ -1448,7 +1529,7 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
       const nilaiUtama = ak.rerataUtama || ak.rerataSum2 || '-';
       const nilaiSumatif = ak.rerataSumatif && ak.rerataSumatif !== '-' ? ak.rerataSumatif : nilaiUtama;
       const nilaiTugas = ak.rerataTugas && ak.rerataTugas !== '-' ? ak.rerataTugas : '-';
-      const kktp = ak.kktp || 75;
+      const kktp = ak.kktp || 80;
       const mapelTuntas = ak.mapelTuntas != null ? ak.mapelTuntas : mapelList.length;
       const totalMapel = ak.totalMapelDinilai || mapelList.length || 16;
 
@@ -1740,15 +1821,19 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
 
     function bukaModalPdf() {
       if (!STATE.laporanAktif) return;
-      const lap = STATE.laporanAktif;
-      const ak = lap.akademik || {};
-      const ats = lap.atsar || {};
-      const profil = STATE.profilAktif;
       const selPeriode = document.getElementById('selectPeriode');
       const namaPeriode = selPeriode.options[selPeriode.selectedIndex]?.text || '';
-      const kolomAktif = STATE.kolomAktif;
+      renderIsiModalPdf(STATE.laporanAktif, STATE.profilAktif, namaPeriode, STATE.kolomAktif);
+    }
 
-      const adaSumatif = ak.adaSumatif ?? kolomAktif.some(k => k.isSumatif);
+    function renderIsiModalPdf(lap, profil, namaPeriode, kolomAktif) {
+      const ak = lap.akademik || {};
+      const ats = lap.atsar || {};
+      const daftarKolom = Array.isArray(kolomAktif) && kolomAktif.length > 0
+        ? kolomAktif
+        : deteksiKolomAktif(ak.mapel || []);
+
+      const adaSumatif = ak.adaSumatif ?? daftarKolom.some(k => k.isSumatif);
       const jenisEval = ak.jenisEvaluasi || (adaSumatif ? 'Evaluasi Sumatif & Tugas' : 'Evaluasi Tugas Harian');
 
       document.getElementById('pdfPeriode').innerText = `${namaPeriode} • TA ${profil.tahunAjaran}`;
@@ -1782,13 +1867,13 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
       document.getElementById('pdfTheadAkademik').innerHTML = `
         <tr>
           <th class="border border-slate-200 py-2 px-3 text-left">Mata Pelajaran</th>
-          ${kolomAktif.map(k => `<th class="border border-slate-200 py-2 px-2 text-center">${k.label}</th>`).join('')}
+          ${daftarKolom.map(k => `<th class="border border-slate-200 py-2 px-2 text-center">${k.label}</th>`).join('')}
         </tr>`;
 
       document.getElementById('pdfTbodyAkademik').innerHTML = (ak.mapel || []).map(m => `
         <tr>
           <td class="border border-slate-200 py-1.5 px-3 font-medium">${m.nama}</td>
-          ${kolomAktif.map(k => `<td class="border border-slate-200 py-1.5 px-2 text-center ${k.isSumatif ? 'font-bold' : ''}">${ambilNilaiKolomMapel(m, k)}</td>`).join('')}
+          ${daftarKolom.map(k => `<td class="border border-slate-200 py-1.5 px-2 text-center ${k.isSumatif ? 'font-bold' : ''}">${ambilNilaiKolomMapel(m, k)}</td>`).join('')}
         </tr>`
       ).join('');
 
@@ -1796,7 +1881,7 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
       document.getElementById('pdfAbsensi').innerText = `Sakit: ${abs.s === '-' ? 0 : (abs.s||0)} | Izin: ${abs.i === '-' ? 0 : (abs.i||0)} | Alpha: ${abs.a === '-' ? 0 : (abs.a||0)}`;
       const mapelTuntas = ak.mapelTuntas != null ? ak.mapelTuntas : (ak.mapel || []).length;
       const totalMapel = ak.totalMapelDinilai || (ak.mapel || []).length || 16;
-      document.getElementById('pdfKetuntasan').innerText = `${mapelTuntas} dari ${totalMapel} Mapel Tuntas (KKTP ≥ ${ak.kktp || 75})`;
+      document.getElementById('pdfKetuntasan').innerText = `${mapelTuntas} dari ${totalMapel} Mapel Tuntas (KKTP ≥ ${ak.kktp || 80})`;
       document.getElementById('pdfCatatan').innerText = ak.catatanWalas || '-';
 
       const sw = ats.sholatWajib || {};
