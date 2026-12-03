@@ -2128,55 +2128,54 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
       lucide.createIcons();
     }
   </script>
-  <script>
-(function autoLoginGuruDariKurikulum() {
+ <script>
+(function prefillGuruDariKurikulum() {
   const p = new URLSearchParams(window.location.search);
   if (p.get('from') !== 'kurikulum' && p.get('auto') !== '1') return;
 
   const nipa = (p.get('nipa') || p.get('username') || '').trim();
   const pass = (p.get('password') || '').trim();
-  if (!nipa) return;
 
-  function jalankanAutoLogin() {
-    // 1. Panggil langsung fungsi setLoginRole('guru') milik ATSAR
+  function siapkanFormGuru() {
+    // Pastikan layar login terlihat (mencegah layar putih kosong)
+    const loginView = document.getElementById('loginView');
+    if (loginView) loginView.classList.remove('hidden');
+
+    // Pindahkan tab peran ke Guru
     if (typeof setLoginRole === 'function') {
       setLoginRole('guru');
     }
 
+    if (!nipa) return;
+
     setTimeout(() => {
-      // 2. Isi kolom username / NIPA dan password pada form login ATSAR
-      const loginBox = document.getElementById('loginView') || document;
-      const userInput = loginBox.querySelector(
+      const scope = loginView || document;
+      const userInput = scope.querySelector(
         'input[name*="user" i], input[name*="nipa" i], input[id*="user" i], input[id*="nipa" i], input[type="text"]'
       );
-      const passInput = loginBox.querySelector('input[type="password"]');
+      const passInput = scope.querySelector('input[type="password"]');
 
       if (userInput) {
         userInput.value = nipa;
         userInput.dispatchEvent(new Event('input', { bubbles: true }));
-        userInput.dispatchEvent(new Event('change', { bubbles: true }));
       }
       if (passInput && pass) {
         passInput.value = pass;
         passInput.dispatchEvent(new Event('input', { bubbles: true }));
-        passInput.dispatchEvent(new Event('change', { bubbles: true }));
       }
 
-      // 3. Klik tombol masuk / submit form secara otomatis
-      if (userInput && (!passInput || pass)) {
-        const form = userInput.closest('form');
-        const submitBtn = (form && form.querySelector('button[type="submit"], button')) ||
-                          loginBox.querySelector('button[type="submit"], #btnLogin, .btn-login');
-        if (submitBtn) submitBtn.click();
-        else if (form) form.requestSubmit ? form.requestSubmit() : form.submit();
+      // Klik tombol masuk hanya jika menggunakan handler JS (bukan reload form standar)
+      const btn = scope.querySelector('#btnLogin, button[onclick*="login" i], button[type="button"]');
+      if (btn && userInput && (!passInput || pass)) {
+        btn.click();
       }
-    }, 250);
+    }, 300);
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', jalankanAutoLogin);
+    document.addEventListener('DOMContentLoaded', siapkanFormGuru);
   } else {
-    jalankanAutoLogin();
+    siapkanFormGuru();
   }
 })();
 </script>
