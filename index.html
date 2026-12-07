@@ -9,7 +9,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* PALET WARNA HIJAU IDENTITAS SMP AL-IRSYAD SURABAYA (SELARAS SIAPTKA) */
+    /* PALET WARNA HIJAU IDENTITAS SMP AL-IRSYAD SURABAYA */
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FAFCFB; }
     .bg-emerald-brand { background-color: #0B4D3B; }
     .bg-emerald-dark { background-color: #073629; }
@@ -172,7 +172,7 @@
     </header>
 
     <main class="max-w-6xl w-full mx-auto px-4 pt-6 pb-10 space-y-5 flex-1">
-      <!-- Identitas Siswa + 4 KPI -->
+      <!-- Identitas Siswa + Kartu KPI Adaptif -->
       <section class="bg-white rounded-3xl p-5 md:p-6 shadow-sm border border-slate-200/80 space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
           <div class="flex items-center gap-4">
@@ -204,35 +204,9 @@
           </div>
         </div>
 
+        <!-- Baris KPI Utama -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- KPI 1: CAPAIAN AKADEMIK NON-AMBIGU -->
-          <div class="p-4 rounded-2xl border border-slate-200/80 bg-[#FAFCFB]">
-            <div class="flex items-center justify-between">
-              <span id="kpiAkademikLabel" class="text-xs font-semibold text-slate-500">Capaian Akademik</span>
-              <div class="w-8 h-8 rounded-xl bg-[#DCFCE7] text-[#15803D] flex items-center justify-center"><i data-lucide="trending-up" class="w-4 h-4"></i></div>
-            </div>
-            <div class="flex items-baseline gap-2 mt-2">
-              <span id="kpiRerata" class="text-2xl font-extrabold text-slate-900">-</span>
-              <span id="kpiKetuntasanBadge" class="px-2 py-0.5 rounded-md bg-[#DCFCE7] text-[#15803D] text-[11px] font-bold">Terekap</span>
-            </div>
-            <p id="kpiAkademikSub" class="text-[11px] text-slate-500 font-medium mt-1">16 Mata Pelajaran Dinilai</p>
-          </div>
-
-          <!-- KPI 2: KEHADIRAN -->
-          <div class="p-4 rounded-2xl border border-slate-200/80 bg-[#FAFCFB]">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-slate-500">Rekap Kehadiran</span>
-              <div class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="calendar-check" class="w-4 h-4"></i></div>
-            </div>
-            <div class="flex items-baseline gap-3 mt-2 text-slate-900">
-              <span class="text-xl font-extrabold"><span id="kpiSakit">0</span> <small class="text-xs font-medium text-slate-500">Sakit</small></span>
-              <span class="text-xl font-extrabold"><span id="kpiIzin">0</span> <small class="text-xs font-medium text-slate-500">Izin</small></span>
-              <span class="text-xl font-extrabold"><span id="kpiAlpha">0</span> <small class="text-xs font-medium text-slate-500">Alpha</small></span>
-            </div>
-            <p class="text-[11px] font-semibold text-[#15803D] mt-1">Kehadiran Terpantau Baik</p>
-          </div>
-
-          <!-- KPI 3: ATSAR -->
+          <!-- KPI 1: ATSAR (SELALU AKTIF TIAP BULAN) -->
           <div class="p-4 rounded-2xl border border-slate-200/80 bg-[#FAFCFB]">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-500">ATSAR • Sholat Wajib</span>
@@ -243,6 +217,53 @@
               <span id="kpiAtsarPersen" class="px-2 py-0.5 rounded-md bg-[#DCFCE7] text-[#15803D] text-[11px] font-bold shrink-0">0%</span>
             </div>
             <p class="text-[11px] text-slate-400 mt-1">Pembiasaan Berjama'ah 5 Waktu</p>
+          </div>
+
+          <!-- KPI 2: CAPAIAN AKADEMIK (OTOMATIS ADAPTIF SAAT AKTIF MAUPUN OFF/OFFLINE) -->
+          <div id="kpiCardAkademik" class="p-4 rounded-2xl border border-slate-200/80 bg-[#FAFCFB]">
+            <div class="flex items-center justify-between">
+              <span id="kpiAkademikLabel" class="text-xs font-semibold text-slate-500">Capaian Akademik</span>
+              <div class="w-8 h-8 rounded-xl bg-[#DCFCE7] text-[#15803D] flex items-center justify-center"><i data-lucide="trending-up" class="w-4 h-4"></i></div>
+            </div>
+            <div id="kpiAkademikAktifBody">
+              <div class="flex items-baseline gap-2 mt-2">
+                <span id="kpiRerata" class="text-2xl font-extrabold text-slate-900">-</span>
+                <span id="kpiKetuntasanBadge" class="px-2 py-0.5 rounded-md bg-[#DCFCE7] text-[#15803D] text-[11px] font-bold">Terekap</span>
+              </div>
+              <p id="kpiAkademikSub" class="text-[11px] text-slate-500 font-medium mt-1">16 Mata Pelajaran Dinilai</p>
+            </div>
+            <div id="kpiAkademikOffBody" class="hidden mt-2 space-y-1">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-200/70 text-slate-700 text-xs font-bold">
+                Disampaikan Langsung (Offline)
+              </span>
+              <p class="text-[11px] text-slate-500 leading-snug">Laporan akademik periode ini diserahkan langsung kepada orang tua.</p>
+            </div>
+          </div>
+
+          <!-- KPI 3: BTQ / KEHADIRAN (DINAMIS SESUAI MODUL AKTIF) -->
+          <div id="kpiCardBtq" class="hidden p-4 rounded-2xl border border-emerald-200/80 bg-emerald-50/40">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#0B4D3B]">Capaian BTQ</span>
+              <div class="w-8 h-8 rounded-xl bg-[#0B4D3B] text-white flex items-center justify-center"><i data-lucide="book-open-check" class="w-4 h-4"></i></div>
+            </div>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span id="kpiBtqCapaian" class="text-base font-extrabold text-slate-900 truncate">-</span>
+              <span id="kpiBtqNilai" class="px-2 py-0.5 rounded-md bg-[#DCFCE7] text-[#15803D] text-[11px] font-bold shrink-0">-</span>
+            </div>
+            <button onclick="switchTab('btq')" class="text-[11px] font-bold text-[#0B4D3B] hover:underline mt-1 inline-block">Lihat rincian BTQ →</button>
+          </div>
+
+          <div id="kpiCardKehadiran" class="p-4 rounded-2xl border border-slate-200/80 bg-[#FAFCFB]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500">Rekap Kehadiran</span>
+              <div class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="calendar-check" class="w-4 h-4"></i></div>
+            </div>
+            <div class="flex items-baseline gap-3 mt-2 text-slate-900">
+              <span class="text-xl font-extrabold"><span id="kpiSakit">0</span> <small class="text-xs font-medium text-slate-500">Sakit</small></span>
+              <span class="text-xl font-extrabold"><span id="kpiIzin">0</span> <small class="text-xs font-medium text-slate-500">Izin</small></span>
+              <span class="text-xl font-extrabold"><span id="kpiAlpha">0</span> <small class="text-xs font-medium text-slate-500">Alpha</small></span>
+            </div>
+            <p class="text-[11px] font-semibold text-[#15803D] mt-1">Kehadiran Terpantau Baik</p>
           </div>
 
           <!-- KPI 4: UMPAN BALIK -->
@@ -259,18 +280,41 @@
             <button onclick="switchTab('feedback')" class="text-[11px] font-bold text-[#0B4D3B] hover:underline mt-1.5 inline-block">Klik untuk isi tanggapan →</button>
           </div>
         </div>
+
+        <!-- Banner Info Jika Pendampingan Sholat Terbit Pada Periode Ini (2-3 Bulanan) -->
+        <div id="bannerSholatAktif" class="hidden p-3.5 rounded-2xl bg-sky-50/80 border border-sky-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2.5 text-sky-900">
+            <span class="w-7 h-7 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <strong>Laporan Evaluasi Pendampingan Sholat Tersedia!</strong>
+              <span class="text-sky-700 block sm:inline sm:ml-1">Evaluasi berkala (2–3 bulanan) telah diterbitkan untuk periode ini.</span>
+            </div>
+          </div>
+          <button onclick="switchTab('sholat')" class="px-3.5 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-xs transition">
+            Buka Laporan Sholat →
+          </button>
+        </div>
       </section>
 
-      <!-- Navigasi Tab Siswa / Wali Murid -->
+      <!-- Navigasi Tab Siswa / Wali Murid (MODULAR SESUAI AGENDA BULAN) -->
       <nav class="bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-sm flex gap-1.5 overflow-x-auto no-print">
         <button onclick="switchTab('ringkasan')" id="tab-ringkasan" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-[#0B4D3B] text-white flex items-center gap-2 whitespace-nowrap transition">
           <i data-lucide="pie-chart" class="w-4 h-4"></i><span>Ringkasan & Tren</span>
         </button>
-        <button onclick="switchTab('akademik')" id="tab-akademik" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-[#FAFCFB] flex items-center gap-2 whitespace-nowrap transition">
-          <i data-lucide="book-open" class="w-4 h-4"></i><span>Laporan Akademik (16 Mapel)</span>
-        </button>
         <button onclick="switchTab('atsar')" id="tab-atsar" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-[#FAFCFB] flex items-center gap-2 whitespace-nowrap transition">
-          <i data-lucide="heart" class="w-4 h-4"></i><span>Laporan ATSAR & Karakter</span>
+          <i data-lucide="heart" class="w-4 h-4"></i><span>ATSAR & Karakter</span>
+        </button>
+        <button onclick="switchTab('akademik')" id="tab-akademik" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-[#FAFCFB] flex items-center gap-2 whitespace-nowrap transition">
+          <i data-lucide="book-open" class="w-4 h-4"></i><span>Akademik</span>
+          <span id="badgeTabAkademikOff" class="hidden px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 text-[10px] font-extrabold">Offline</span>
+        </button>
+        <button onclick="switchTab('btq')" id="tab-btq" class="hidden tab-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-[#FAFCFB] flex items-center gap-2 whitespace-nowrap transition">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i><span>Laporan BTQ</span>
+        </button>
+        <button onclick="switchTab('sholat')" id="tab-sholat" class="hidden tab-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-[#FAFCFB] flex items-center gap-2 whitespace-nowrap transition">
+          <i data-lucide="award" class="w-4 h-4"></i><span>Pendampingan Sholat</span>
         </button>
         <button onclick="switchTab('feedback')" id="tab-feedback" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-[#FAFCFB] flex items-center gap-2 whitespace-nowrap transition">
           <i data-lucide="message-circle" class="w-4 h-4"></i><span>Umpan Balik Orang Tua</span>
@@ -302,7 +346,7 @@
         </div>
       </div>
 
-      <!-- ERROR / TIMEOUT PANEL WALI MURID DENGAN TOMBOL MUAT ULANG DATA -->
+      <!-- ERROR / TIMEOUT PANEL WALI MURID -->
       <div id="errorWaliBox" class="hidden bg-white rounded-3xl p-8 text-center border border-rose-200 shadow-sm space-y-3">
         <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
           <i data-lucide="wifi-off" class="w-6 h-6"></i>
@@ -326,18 +370,21 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div>
                     <h3 class="font-bold text-sm text-slate-900">Perkembangan Nilai Akademik per Periode</h3>
-                    <p class="text-[11px] text-slate-400">Komponen penilaian menyesuaikan agenda evaluasi pada masing-masing bulan</p>
+                    <p class="text-[11px] text-slate-400">Komponen batang menyesuaikan agenda penilaian tiap bulan (bulan tanpa evaluasi tidak ditampilkan sebagai nol)</p>
                   </div>
-                  <div class="flex items-center gap-2 text-[11px] font-bold">
+                  <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#DCFCE7] text-[#0B4D3B]">
-                      <span class="w-2 h-2 rounded-full bg-[#0B4D3B]"></span> Sumatif / Utama
+                      <span class="w-2.5 h-2.5 rounded-sm bg-[#0B4D3B]"></span> Sumatif / PH / STS
                     </span>
                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
-                      <span class="w-2 h-2 rounded-full bg-amber-500"></span> Rata-rata Tugas
+                      <span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span> Tugas Harian
+                    </span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">
+                      <span class="w-3 border-t-2 border-dashed border-rose-500"></span> KKTP 80
                     </span>
                   </div>
                 </div>
-                <div class="h-60"><canvas id="chartTrenBulanan"></canvas></div>
+                <div class="h-64"><canvas id="chartTrenBulanan"></canvas></div>
               </div>
 
               <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm flex items-start gap-4">
@@ -361,9 +408,19 @@
           </div>
         </div>
 
-        <!-- TAB 2: LAPORAN AKADEMIK -->
+        <!-- TAB 2: LAPORAN AKADEMIK (DENGAN TAMPILAN INFO SAAT BULAN OFF / OFFLINE) -->
         <div id="content-akademik" class="hidden space-y-4">
-          <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div id="akademikOffNotice" class="hidden bg-white rounded-3xl p-8 text-center border border-slate-200/80 shadow-sm space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#DCFCE7] text-[#0B4D3B] flex items-center justify-center mx-auto">
+              <i data-lucide="file-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-extrabold text-base text-slate-900">Laporan Akademik Periode Ini Diberikan Secara Langsung (Offline)</h3>
+            <p class="text-xs text-slate-500 max-w-lg mx-auto leading-relaxed">
+              Sesuai agenda akademik sekolah, laporan hasil belajar mata pelajaran pada bulan ini diserahkan secara langsung/fisik kepada Bapak/Ibu Wali Murid. Sementara itu, laporan pembiasaan ibadah & karakter (ATSAR) tetap terpantau pada portal ini.
+            </p>
+          </div>
+
+          <div id="akademikTableCard" class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
             <div class="px-6 py-4 bg-[#FAFCFB] border-b border-slate-200 flex flex-wrap justify-between items-center gap-2">
               <div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -375,7 +432,6 @@
               <span id="txtWaktuSinkron" class="text-[11px] font-medium text-slate-400"></span>
             </div>
 
-            <!-- Keterangan Konteks Penilaian Periode Ini -->
             <div id="infoKonteksPenilaian" class="px-6 py-3 bg-[#DCFCE7]/40 border-b border-[#15803D]/15 text-[11px] text-[#0B4D3B] flex flex-wrap items-center justify-between gap-2">
               <span id="txtKeteranganKomponen">-</span>
               <span id="txtRincianRerataBar" class="font-bold">-</span>
@@ -456,7 +512,49 @@
           </div>
         </div>
 
-        <!-- TAB 4: UMPAN BALIK ORANG TUA -->
+        <!-- TAB 4: LAPORAN BTQ (MUNCUL SAAT AKTIF) -->
+        <div id="content-btq" class="hidden space-y-4">
+          <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 bg-[#FAFCFB] border-b border-slate-200 flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <h3 class="font-bold text-sm text-slate-900">Laporan Perkembangan Baca Tulis Al-Qur'an (BTQ)</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Ustadz/Ustadzah Pengampu: <strong id="txtBtqPengampu" class="text-slate-700">-</strong></p>
+              </div>
+              <span id="badgeBtqMateri" class="px-3 py-1 rounded-full bg-[#DCFCE7] text-[#0B4D3B] text-xs font-extrabold">Capaian: -</span>
+            </div>
+
+            <div class="p-6 space-y-4">
+              <div id="gridAspekBtq" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+              <div class="p-4 rounded-2xl bg-[#DCFCE7]/40 border border-[#15803D]/20 text-xs">
+                <div class="font-bold text-[#0B4D3B] mb-1">Catatan & Rekomendasi Guru BTQ:</div>
+                <p id="txtBtqCatatan" class="text-slate-700 leading-relaxed">-</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: LAPORAN PENDAMPINGAN SHOLAT (MUNCUL TIAP 2-3 BULAN SEKALI) -->
+        <div id="content-sholat" class="hidden space-y-4">
+          <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 bg-sky-50/60 border-b border-sky-200/70 flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <h3 class="font-bold text-sm text-slate-900">Laporan Evaluasi Pendampingan Sholat (Berkala 2–3 Bulanan)</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Pendamping / Penguji: <strong id="txtSholatPendamping" class="text-slate-700">-</strong></p>
+              </div>
+              <span id="badgeSholatPredikat" class="px-3 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">-</span>
+            </div>
+
+            <div class="p-6 space-y-4">
+              <div id="gridAspekSholat" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+              <div class="p-4 rounded-2xl bg-[#FAFCFB] border border-slate-200 text-xs">
+                <div class="font-bold text-slate-800 mb-1">Catatan Evaluasi Praktik & Bacaan Sholat:</div>
+                <p id="txtSholatCatatan" class="text-slate-700 leading-relaxed">-</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: UMPAN BALIK ORANG TUA -->
         <div id="content-feedback" class="hidden no-print">
           <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
             <div>
@@ -618,7 +716,7 @@
           <div class="h-10 bg-slate-100 rounded-xl"></div>
         </div>
 
-        <!-- ERROR / TIMEOUT PANEL GURU DENGAN TOMBOL MUAT ULANG DATA -->
+        <!-- ERROR / TIMEOUT PANEL GURU -->
         <div id="errorGuruBox" class="hidden p-8 text-center space-y-3">
           <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
             <i data-lucide="wifi-off" class="w-5 h-5"></i>
@@ -638,7 +736,7 @@
               <tr class="bg-[#DCFCE7] text-[#0B4D3B] border-b border-[#15803D]/20">
                 <th class="py-3 px-4 font-bold w-10">No</th>
                 <th class="py-3 px-4 font-bold">Nama Siswa & NISN</th>
-                <th class="py-3 px-3 font-bold text-center">Capaian / Ketuntasan</th>
+                <th class="py-3 px-3 font-bold text-center">Capaian / Modul Aktif</th>
                 <th class="py-3 px-3 font-bold">Status Wali Murid</th>
                 <th class="py-3 px-4 font-bold">Pesan Orang Tua & Balasan Guru</th>
                 <th class="py-3 px-4 font-bold text-right">Aksi (Rapor PDF & Komunikasi WA)</th>
@@ -701,7 +799,7 @@
     </div>
   </div>
 
-  <!-- ================= MODAL PRATINJAU CETAK LAPORAN PDF ================= -->
+  <!-- ================= MODAL PRATINJAU CETAK LAPORAN PDF (MODULAR DINAMIS) ================= -->
   <div id="modalPdf" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 md:p-6 overflow-y-auto">
     <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden my-auto">
       <div class="bg-[#0B4D3B] px-6 py-4 text-white flex items-center justify-between no-print">
@@ -740,9 +838,10 @@
           <div>Wali Kelas: <strong id="pdfWalas">-</strong></div>
         </div>
 
-        <div class="space-y-2">
+        <!-- BAGIAN AKADEMIK PDF (OTOMATIS SEMBUNYI JIKA PERIODE INI OFF) -->
+        <div id="pdfSectionAkademik" class="space-y-2">
           <div class="flex flex-wrap justify-between items-center gap-2">
-            <h3 class="text-xs font-extrabold text-[#0B4D3B] uppercase tracking-wider">A. CAPAIAN AKADEMIK</h3>
+            <h3 id="pdfHeadingAkademik" class="text-xs font-extrabold text-[#0B4D3B] uppercase tracking-wider">A. CAPAIAN AKADEMIK</h3>
             <span id="pdfRingkasanNilai" class="text-[11px] font-bold text-[#0B4D3B]">-</span>
           </div>
           <table class="w-full border-collapse border border-slate-200 text-xs">
@@ -755,15 +854,34 @@
           </div>
         </div>
 
-        <div class="space-y-2 pt-2">
+        <!-- BAGIAN ATSAR PDF (SELALU TAMPIL) -->
+        <div id="pdfSectionAtsar" class="space-y-2 pt-1">
           <div class="flex justify-between items-center">
-            <h3 class="text-xs font-extrabold text-[#0B4D3B] uppercase tracking-wider">B. CAPAIAN KARAKTER & PEMBIASAAN (ATSAR)</h3>
+            <h3 id="pdfHeadingAtsar" class="text-xs font-extrabold text-[#0B4D3B] uppercase tracking-wider">B. CAPAIAN KARAKTER & PEMBIASAAN (ATSAR)</h3>
             <span class="text-[11px] text-slate-500">Musyrif/ah: <strong id="pdfMusyrif" class="text-slate-700">-</strong></span>
           </div>
           <div id="pdfGridAtsar" class="space-y-2 text-xs"></div>
         </div>
 
-        <!-- CATATAN WALI KELAS + TANDA TANGAN TUNGGAL WALI KELAS (ANTI-PECAH HALAMAN) -->
+        <!-- BAGIAN BTQ PDF (OTOMATIS MUNCUL JIKA AKTIF) -->
+        <div id="pdfSectionBtq" class="hidden space-y-2 pt-1">
+          <div class="flex justify-between items-center">
+            <h3 id="pdfHeadingBtq" class="text-xs font-extrabold text-[#0B4D3B] uppercase tracking-wider">C. CAPAIAN BACA TULIS AL-QUR'AN (BTQ)</h3>
+            <span id="pdfBtqCapaian" class="text-[11px] font-bold text-[#15803D]">-</span>
+          </div>
+          <div id="pdfGridBtq" class="border border-slate-200 rounded-xl p-2.5 text-xs space-y-1.5"></div>
+        </div>
+
+        <!-- BAGIAN PENDAMPINGAN SHOLAT PDF (OTOMATIS MUNCUL TIAP 2-3 BULAN) -->
+        <div id="pdfSectionSholat" class="hidden space-y-2 pt-1">
+          <div class="flex justify-between items-center">
+            <h3 id="pdfHeadingSholat" class="text-xs font-extrabold text-[#0B4D3B] uppercase tracking-wider">D. EVALUASI PENDAMPINGAN SHOLAT</h3>
+            <span id="pdfSholatPredikat" class="text-[11px] font-bold text-[#0B4D3B]">-</span>
+          </div>
+          <div id="pdfGridSholat" class="border border-slate-200 rounded-xl p-2.5 text-xs space-y-1.5"></div>
+        </div>
+
+        <!-- CATATAN WALI KELAS + TANDA TANGAN TUNGGAL WALI KELAS -->
         <div class="print-keep-together space-y-3">
           <div class="bg-[#DCFCE7]/50 border border-[#15803D]/25 rounded-xl p-3 text-xs">
             <div class="font-bold text-[#0B4D3B] mb-0.5">Catatan Wali Kelas:</div>
@@ -850,10 +968,10 @@
         btnGuru.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-white text-[#0B4D3B] shadow-sm transition flex items-center justify-center gap-1.5';
         btnWali.className = 'py-2.5 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-800 transition flex items-center justify-center gap-1.5';
         document.getElementById('lblIdentifier').innerText = 'Username Guru / Musyrif';
-        document.getElementById('inputIdentifier').placeholder = 'Masukkan Username Anda (Contoh: 12345678)';
+        document.getElementById('inputIdentifier').placeholder = 'Masukkan NIPA Anda (Contoh: 123456)';
         document.getElementById('lblPin').innerText = 'PIN Akses Guru';
         document.getElementById('inputPin').placeholder = 'Masukkan PIN Login';
-        document.getElementById('hintPin').innerText = 'Login dengan Username untuk akses rapor kelas & SIAPTKA Mode Guru.';
+        document.getElementById('hintPin').innerText = 'Login dengan NIPA untuk akses rapor kelas & SIAPTKA Mode Guru.';
         document.getElementById('btnLoginText').innerText = 'Masuk sebagai Guru / Musyrif';
       }
     }
@@ -1097,7 +1215,7 @@
             </td>
             <td class="py-3.5 px-3 text-center">
               <span class="font-extrabold text-slate-800">${s.rerataAkademik}</span>
-              <span class="block text-[10px] text-[#15803D] font-bold">${s.ketuntasan || '-'}</span>
+              <span class="block text-[10px] text-[#15803D] font-bold">${s.statusModul || s.ketuntasan || '-'}</span>
             </td>
             <td class="py-3.5 px-3">${statusBadge}</td>
             <td class="py-3.5 px-4 max-w-xs">${pesanOrtuHtml}${balasanGuruHtml}</td>
@@ -1107,7 +1225,6 @@
       lucide.createIcons();
     }
 
-    // ==================== PRATINJAU RAPOR PDF LANGSUNG DARI MODE GURU ====================
     async function lihatRaporPdfSiswaGuru(siswaObj, btnEl) {
       const idPeriode = document.getElementById('selectPeriodeGuru').value;
       const selPeriode = document.getElementById('selectPeriodeGuru');
@@ -1185,7 +1302,7 @@
 `Assalamu'alaikum Warahmatullahi Wabarakatuh.
 
 Yth. Bapak/Ibu Wali Murid dari ananda *${siswaObj.nama}* (Kelas ${siswaObj.rombel}),
-Alhamdulillah, Laporan Perkembangan Akademik & Pembiasaan Karakter (ATSAR) periode *${namaPeriode}* telah terbit.
+Alhamdulillah, Laporan Perkembangan Siswa (ATSAR) periode *${namaPeriode}* telah terbit.
 
 Silakan mengakses laporan ananda melalui tautan resmi berikut:
 🔗 Link Portal ATSAR: ${PORTAL_ATSAR_PUBLIC_URL}
@@ -1208,7 +1325,7 @@ SMP Al-Irsyad Surabaya`;
         document.getElementById('mgInputPesan').value =
 `Assalamu'alaikum Warahmatullahi Wabarakatuh.
 
-Bapak/Ibu Wali dari ananda *${siswaObj.nama}* (Kelas ${siswaObj.rombel}), mengingatkan kembali dengan hormat agar berkenan memeriksa dan mengonfirmasi Laporan Perkembangan Belajar & Ibadah (ATSAR) periode *${namaPeriode}*.
+Bapak/Ibu Wali dari ananda *${siswaObj.nama}* (Kelas ${siswaObj.rombel}), mengingatkan kembali dengan hormat agar berkenan memeriksa dan mengonfirmasi Laporan Perkembangan Siswa (ATSAR) periode *${namaPeriode}*.
 
 🔗 Link Portal ATSAR: ${PORTAL_ATSAR_PUBLIC_URL}
 👤 Username (NISN): *${siswaObj.nisn}*
@@ -1390,6 +1507,7 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
         }
         STATE.laporanAktif = res.laporan;
         document.getElementById('waliTabsContainer').classList.remove('hidden');
+        switchTab('ringkasan');
         renderAll(res.laporan, res.umpanBalik, res.trenHistoris || []);
         lucide.createIcons();
       } catch (err) {
@@ -1482,7 +1600,7 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
             key: lbl,
             label: lbl,
             isAvg: /rata/i.test(lbl),
-            isSumatif: /^(sum\s*1|sum\s*2|sts)$/i.test(lbl)
+            isSumatif: /^(sum|ph|uh|sts|sas)\s*\d*$/i.test(lbl.trim())
           }));
       }
 
@@ -1517,102 +1635,187 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
     function renderAll(lap, fb, trenHistoris) {
       const ak = lap.akademik || {};
       const ats = lap.atsar || {};
+      const btq = lap.btq || null;
+      const sholatEval = lap.pendampinganSholat || null;
       const mapelList = ak.mapel || [];
       const namaPanggilan = STATE.profilAktif.nama || 'Ananda';
 
-      const kolomAktif = deteksiKolomAktif(mapelList);
-      STATE.kolomAktif = kolomAktif;
+      const modulAktif = lap.modulAktif || {
+        akademik: mapelList.length > 0,
+        atsar: true,
+        btq: Boolean(btq && Object.keys(btq).length > 0),
+        pendampinganSholat: Boolean(sholatEval && Object.keys(sholatEval).length > 0)
+      };
 
-      // Hitung atau ambil statistik non-ambigu
-      const adaSumatif = ak.adaSumatif ?? kolomAktif.some(k => k.isSumatif);
-      const adaTugas = ak.adaTugas ?? kolomAktif.some(k => !k.isSumatif && !k.isAvg);
-      const nilaiUtama = ak.rerataUtama || ak.rerataSum2 || '-';
-      const nilaiSumatif = ak.rerataSumatif && ak.rerataSumatif !== '-' ? ak.rerataSumatif : nilaiUtama;
-      const nilaiTugas = ak.rerataTugas && ak.rerataTugas !== '-' ? ak.rerataTugas : '-';
-      const kktp = ak.kktp || 80;
-      const mapelTuntas = ak.mapelTuntas != null ? ak.mapelTuntas : mapelList.length;
-      const totalMapel = ak.totalMapelDinilai || mapelList.length || 16;
-
-      // Update Kartu KPI Akademik Non-Ambigu
-      const kpiLabel = document.getElementById('kpiAkademikLabel');
-      const kpiSub = document.getElementById('kpiAkademikSub');
-      const kpiBadge = document.getElementById('kpiKetuntasanBadge');
-
-      if (adaSumatif) {
-        kpiLabel.innerText = 'Rata-rata Sumatif / Ulangan';
-        const infoTugas = (adaTugas && nilaiTugas !== '-') ? ` • Rerata Tugas: ${nilaiTugas}` : '';
-        const infoKelas = (ak.rerataKelas && ak.rerataKelas !== '-') ? ` • Kelas: ${ak.rerataKelas}` : '';
-        kpiSub.innerText = `KKTP ${kktp}${infoTugas}${infoKelas}`;
-      } else {
-        kpiLabel.innerText = 'Rata-rata Nilai Tugas';
-        const infoKelas = (ak.rerataKelas && ak.rerataKelas !== '-') ? ` • Rerata Kelas: ${ak.rerataKelas}` : '';
-        kpiSub.innerText = `Penilaian Formatif (KKTP ${kktp})${infoKelas}`;
-      }
-
-      document.getElementById('kpiRerata').innerText = nilaiUtama;
-      kpiBadge.innerText = `${mapelTuntas}/${totalMapel} Mapel Tuntas`;
-
-      // Update Banner Konteks di Tab Akademik
-      const jenisEvalLabel = ak.jenisEvaluasi || (adaSumatif && adaTugas ? 'Sumatif & Tugas' : (adaSumatif ? 'Ulangan Sumatif' : 'Tugas Harian'));
-      document.getElementById('badgeJenisEvaluasi').innerText = `Evaluasi: ${jenisEvalLabel}`;
-      document.getElementById('txtKeteranganKomponen').innerText = adaSumatif
-        ? `Periode ini memuat nilai Ulangan Sumatif${adaTugas ? ' dan Tugas Harian' : ''}. Nilai utama dihitung dari capaian Sumatif (KKTP ≥ ${kktp}).`
-        : `Periode ini hanya memuat penilaian Tugas Harian (belum ada jadwal ujian sumatif).`;
-
-      let rincianParts = [];
-      if (adaSumatif && nilaiSumatif !== '-') rincianParts.push(`Rerata Sumatif: ${nilaiSumatif}`);
-      if (adaTugas && nilaiTugas !== '-') rincianParts.push(`Rerata Tugas: ${nilaiTugas}`);
-      if (ak.rerataKelas && ak.rerataKelas !== '-') rincianParts.push(`Rerata Kelas: ${ak.rerataKelas}`);
-      document.getElementById('txtRincianRerataBar').innerText = rincianParts.join(' • ');
-
-      // Kehadiran
-      const abs = ak.absensi || {};
-      document.getElementById('kpiSakit').innerText = abs.s === '-' ? '0' : (abs.s || '0');
-      document.getElementById('kpiIzin').innerText = abs.i === '-' ? '0' : (abs.i || '0');
-      document.getElementById('kpiAlpha').innerText = abs.a === '-' ? '0' : (abs.a || '0');
-
-      // ATSAR Sholat Wajib
+      // 1. ATSAR Sholat Wajib (Selalu Aktif Tiap Bulan)
       const sw = ats.sholatWajib || {};
       const avgSw = Math.round(((sw.shubuh||0) + (sw.dhuhur||0) + (sw.ashar||0) + (sw.maghrib||0) + (sw.isya||0)) / 5);
       const predSw = getPredikatAspekA(avgSw);
       document.getElementById('kpiAtsarPredikat').innerText = avgSw > 0 ? predSw.text : 'Belum Terdata';
       document.getElementById('kpiAtsarPersen').innerText = avgSw + '%';
 
+      // 2. Akademik (Adaptif Saat Aktif vs Off/Offline)
+      const kpiAkAktif = document.getElementById('kpiAkademikAktifBody');
+      const kpiAkOff = document.getElementById('kpiAkademikOffBody');
+      const badgeAkOff = document.getElementById('badgeTabAkademikOff');
+      const akadOffNotice = document.getElementById('akademikOffNotice');
+      const akadTableCard = document.getElementById('akademikTableCard');
+
+      let nilaiUtama = '-';
+      let nilaiTugas = '-';
+      let jenisEvalLabel = 'Evaluasi Belajar';
+
+      if (modulAktif.akademik && mapelList.length > 0) {
+        kpiAkAktif.classList.remove('hidden');
+        kpiAkOff.classList.add('hidden');
+        badgeAkOff.classList.add('hidden');
+        akadOffNotice.classList.add('hidden');
+        akadTableCard.classList.remove('hidden');
+
+        const kolomAktif = deteksiKolomAktif(mapelList);
+        STATE.kolomAktif = kolomAktif;
+
+        const adaSumatif = ak.adaSumatif ?? kolomAktif.some(k => k.isSumatif);
+        const adaTugas = ak.adaTugas ?? kolomAktif.some(k => !k.isSumatif && !k.isAvg);
+        nilaiUtama = ak.rerataUtama || ak.rerataSum2 || '-';
+        const nilaiSumatif = ak.rerataSumatif && ak.rerataSumatif !== '-' ? ak.rerataSumatif : nilaiUtama;
+        nilaiTugas = ak.rerataTugas && ak.rerataTugas !== '-' ? ak.rerataTugas : '-';
+        const kktp = ak.kktp || 80;
+        const mapelTuntas = ak.mapelTuntas != null ? ak.mapelTuntas : mapelList.length;
+        const totalMapel = ak.totalMapelDinilai || mapelList.length || 16;
+
+        const kpiLabel = document.getElementById('kpiAkademikLabel');
+        const kpiSub = document.getElementById('kpiAkademikSub');
+        const kpiBadge = document.getElementById('kpiKetuntasanBadge');
+
+        if (adaSumatif) {
+          kpiLabel.innerText = 'Rata-rata Sumatif / PH';
+          const infoTugas = (adaTugas && nilaiTugas !== '-') ? ` • Rerata Tugas: ${nilaiTugas}` : '';
+          const infoKelas = (ak.rerataKelas && ak.rerataKelas !== '-') ? ` • Kelas: ${ak.rerataKelas}` : '';
+          kpiSub.innerText = `KKTP ${kktp}${infoTugas}${infoKelas}`;
+        } else {
+          kpiLabel.innerText = 'Rata-rata Nilai Tugas';
+          const infoKelas = (ak.rerataKelas && ak.rerataKelas !== '-') ? ` • Rerata Kelas: ${ak.rerataKelas}` : '';
+          kpiSub.innerText = `Penilaian Formatif (KKTP ${kktp})${infoKelas}`;
+        }
+
+        document.getElementById('kpiRerata').innerText = nilaiUtama;
+        kpiBadge.innerText = `${mapelTuntas}/${totalMapel} Mapel Tuntas`;
+
+        jenisEvalLabel = ak.jenisEvaluasi || (adaSumatif && adaTugas ? 'Sumatif & Tugas' : (adaSumatif ? 'Ulangan Sumatif' : 'Tugas Harian'));
+        document.getElementById('badgeJenisEvaluasi').innerText = `Evaluasi: ${jenisEvalLabel}`;
+        document.getElementById('txtKeteranganKomponen').innerText = adaSumatif
+          ? `Periode ini memuat nilai Ulangan Sumatif/PH${adaTugas ? ' dan Tugas Harian' : ''}. Nilai utama dihitung dari capaian Sumatif (KKTP ≥ ${kktp}).`
+          : `Periode ini hanya memuat penilaian Tugas Harian (belum ada jadwal ujian sumatif).`;
+
+        let rincianParts = [];
+        if (adaSumatif && nilaiSumatif !== '-') rincianParts.push(`Rerata Sumatif: ${nilaiSumatif}`);
+        if (adaTugas && nilaiTugas !== '-') rincianParts.push(`Rerata Tugas: ${nilaiTugas}`);
+        if (ak.rerataKelas && ak.rerataKelas !== '-') rincianParts.push(`Rerata Kelas: ${ak.rerataKelas}`);
+        document.getElementById('txtRincianRerataBar').innerText = rincianParts.join(' • ');
+
+        const thead = document.getElementById('theadMapel');
+        let thCols = kolomAktif.map(k =>
+          `<th class="py-3 px-3 font-bold text-center ${k.isSumatif ? 'bg-[#0B4D3B]/10 text-[#0B4D3B]' : ''}">${k.label}</th>`
+        ).join('');
+        thead.innerHTML = `
+          <tr class="bg-[#DCFCE7] text-[#0B4D3B] border-b border-[#15803D]/20">
+            <th class="py-3 px-5 font-bold w-12">No</th>
+            <th class="py-3 px-4 font-bold">Mata Pelajaran</th>
+            ${thCols}
+          </tr>`;
+
+        const tbody = document.getElementById('tbodyMapel');
+        tbody.innerHTML = '';
+        mapelList.forEach((m, idx) => {
+          const tdCols = kolomAktif.map(k => {
+            const valDisp = ambilNilaiKolomMapel(m, k);
+            if (k.isSumatif) return `<td class="py-3 px-3 text-center font-extrabold text-[#0B4D3B] bg-[#DCFCE7]/30">${valDisp}</td>`;
+            return `<td class="py-3 px-3 text-center font-semibold text-slate-700">${valDisp}</td>`;
+          }).join('');
+
+          tbody.innerHTML += `
+            <tr class="hover:bg-[#FAFCFB] transition">
+              <td class="py-3 px-5 font-semibold text-slate-400">${idx + 1}</td>
+              <td class="py-3 px-4 font-bold text-slate-800">${m.nama}</td>
+              ${tdCols}
+            </tr>`;
+        });
+      } else {
+        STATE.kolomAktif = [];
+        document.getElementById('kpiAkademikLabel').innerText = 'Laporan Akademik';
+        kpiAkAktif.classList.add('hidden');
+        kpiAkOff.classList.remove('hidden');
+        badgeAkOff.classList.remove('hidden');
+        akadOffNotice.classList.remove('hidden');
+        akadTableCard.classList.add('hidden');
+      }
+
+      // 3. BTQ (Muncul Jika Modul BTQ Aktif pada Bulan Ini)
+      const tabBtq = document.getElementById('tab-btq');
+      const kpiCardBtq = document.getElementById('kpiCardBtq');
+      const kpiCardKehadiran = document.getElementById('kpiCardKehadiran');
+
+      if (modulAktif.btq && btq) {
+        tabBtq.classList.remove('hidden');
+        kpiCardBtq.classList.remove('hidden');
+        kpiCardKehadiran.classList.add('hidden');
+
+        document.getElementById('kpiBtqCapaian').innerText = btq.capaianMateri || 'Terevaluasi';
+        document.getElementById('kpiBtqNilai').innerText = btq.rerataNilai && btq.rerataNilai !== '-' ? `Rerata ${btq.rerataNilai}` : 'Aktif';
+        document.getElementById('txtBtqPengampu').innerText = btq.pengampu || '-';
+        document.getElementById('badgeBtqMateri').innerText = `Capaian: ${btq.capaianMateri || '-'}`;
+        document.getElementById('txtBtqCatatan').innerText = btq.catatan && btq.catatan !== '-' ? btq.catatan : 'Alhamdulillah, ananda mengikuti pembelajaran BTQ dengan baik.';
+
+        const gridBtq = document.getElementById('gridAspekBtq');
+        gridBtq.innerHTML = (btq.aspek || []).map(a => `
+          <div class="p-4 rounded-2xl bg-[#FAFCFB] border border-slate-200/80">
+            <div class="text-[11px] font-semibold text-slate-500">${a.label}</div>
+            <div class="text-lg font-extrabold text-[#0B4D3B] mt-1">${a.nilai}</div>
+          </div>`
+        ).join('');
+      } else {
+        tabBtq.classList.add('hidden');
+        kpiCardBtq.classList.add('hidden');
+        kpiCardKehadiran.classList.remove('hidden');
+      }
+
+      // 4. Pendampingan Sholat (Muncul Berkala Tiap 2-3 Bulan)
+      const tabSholat = document.getElementById('tab-sholat');
+      const bannerSholat = document.getElementById('bannerSholatAktif');
+
+      if (modulAktif.pendampinganSholat && sholatEval) {
+        tabSholat.classList.remove('hidden');
+        bannerSholat.classList.remove('hidden');
+
+        document.getElementById('txtSholatPendamping').innerText = sholatEval.pendamping || STATE.profilAktif.musyrif || '-';
+        document.getElementById('badgeSholatPredikat').innerText = sholatEval.predikatUmum && sholatEval.predikatUmum !== '-' ? sholatEval.predikatUmum : 'Terevaluasi';
+        document.getElementById('txtSholatCatatan').innerText = sholatEval.catatan && sholatEval.catatan !== '-' ? sholatEval.catatan : 'Evaluasi praktik dan bacaan sholat telah dilaksanakan bersama pendamping.';
+
+        const gridSholat = document.getElementById('gridAspekSholat');
+        gridSholat.innerHTML = (sholatEval.aspek || []).map(a => `
+          <div class="p-4 rounded-2xl bg-[#FAFCFB] border border-sky-200/70">
+            <div class="text-[11px] font-semibold text-slate-500">${a.label}</div>
+            <div class="text-base font-extrabold text-sky-900 mt-1">${a.nilai}</div>
+          </div>`
+        ).join('');
+      } else {
+        tabSholat.classList.add('hidden');
+        bannerSholat.classList.add('hidden');
+      }
+
+      // Kehadiran & Catatan
+      const abs = ak.absensi || {};
+      document.getElementById('kpiSakit').innerText = abs.s === '-' ? '0' : (abs.s || '0');
+      document.getElementById('kpiIzin').innerText = abs.i === '-' ? '0' : (abs.i || '0');
+      document.getElementById('kpiAlpha').innerText = abs.a === '-' ? '0' : (abs.a || '0');
+
       const cat = ak.catatanWalas || 'Pertahankan semangat belajar dan pembiasaan ibadah yang baik.';
       document.getElementById('txtCatatanWalasRingkas').innerText = cat;
       document.getElementById('txtSubCatatan').innerText = `Wali Kelas: ${STATE.profilAktif.waliKelas || '-'} • Musyrif/ah: ${STATE.profilAktif.musyrif || '-'}`;
       document.getElementById('txtWaktuSinkron').innerText = lap.waktuSinkron ? 'Sinkronisasi: ' + lap.waktuSinkron : '';
 
-      // Render Tabel Mapel
-      const thead = document.getElementById('theadMapel');
-      let thCols = kolomAktif.map(k =>
-        `<th class="py-3 px-3 font-bold text-center ${k.isSumatif ? 'bg-[#0B4D3B]/10 text-[#0B4D3B]' : ''}">${k.label}</th>`
-      ).join('');
-      thead.innerHTML = `
-        <tr class="bg-[#DCFCE7] text-[#0B4D3B] border-b border-[#15803D]/20">
-          <th class="py-3 px-5 font-bold w-12">No</th>
-          <th class="py-3 px-4 font-bold">Mata Pelajaran</th>
-          ${thCols}
-        </tr>`;
-
-      const tbody = document.getElementById('tbodyMapel');
-      tbody.innerHTML = '';
-      mapelList.forEach((m, idx) => {
-        const tdCols = kolomAktif.map(k => {
-          const valDisp = ambilNilaiKolomMapel(m, k);
-          if (k.isSumatif) return `<td class="py-3 px-3 text-center font-extrabold text-[#0B4D3B] bg-[#DCFCE7]/30">${valDisp}</td>`;
-          return `<td class="py-3 px-3 text-center font-semibold text-slate-700">${valDisp}</td>`;
-        }).join('');
-
-        tbody.innerHTML += `
-          <tr class="hover:bg-[#FAFCFB] transition">
-            <td class="py-3 px-5 font-semibold text-slate-400">${idx + 1}</td>
-            <td class="py-3 px-4 font-bold text-slate-800">${m.nama}</td>
-            ${tdCols}
-          </tr>`;
-      });
-
-      // Grafik Tren & Radar ATSAR
+      // Grafik Tren (Grouped Bar Chart + KKTP 80) & Radar ATSAR
       const ib = ats.ibadahSunnah || {};
       const avgIb = Math.round(((ib.dzikir||0) + (ib.doaOrtu||0) + (ib.dhuha||0) + (ib.tahajud||0) + (ib.tilawah||0)) / 5);
       const akh = ats.akhlaqRumah || {};
@@ -1668,6 +1871,7 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
       document.getElementById('txtPelanggaran').innerText = (!ats.pelanggaran || ats.pelanggaran === '-') ? '✓ Nihil (Tidak ada catatan pelanggaran tata tertib).' : ats.pelanggaran;
       document.getElementById('txtKeterlambatan').innerText = (!ats.keterlambatan || ats.keterlambatan === '-') ? '0 Kali Terlambat (Hadir tepat waktu).' : ats.keterlambatan;
 
+      // Status Umpan Balik
       const kpiFb = document.getElementById('kpiFbBadge');
       const dotFb = document.getElementById('dotFb');
       const boxFb = document.getElementById('riwayatFbBox');
@@ -1718,68 +1922,118 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
       }).join('');
     }
 
-    function renderChartTren(trenHistoris, currentAvg, currentTugas, jenisEvalLabel) {
+    // ==================== GRAFIK KOMPARATIF BATANG (SUMATIF/PH VS TUGAS + KKTP 80) ====================
+    function renderChartTren(trenHistoris, currentUtama, currentTugas, jenisEvalLabel) {
       const ctx = document.getElementById('chartTrenBulanan').getContext('2d');
       if (chartTrenInstance) chartTrenInstance.destroy();
 
       const periodeNama = document.getElementById('selectPeriode').options[document.getElementById('selectPeriode').selectedIndex]?.text || 'Periode Aktif';
-      const dataPoints = trenHistoris.length > 0
-        ? trenHistoris
-        : [{ label: periodeNama, jenisEvaluasi: jenisEvalLabel, rerata: currentAvg, rerataTugas: currentTugas }];
+      const tahunAktif = STATE.profilAktif?.tahunAjaran || '';
+      const kktpVal = Number(STATE.laporanAktif?.akademik?.kktp) || 80;
 
-      const labels = dataPoints.map(t => `${t.label} (${t.jenisEvaluasi || 'Evaluasi'})`);
-      const valuesUtama = dataPoints.map(t => t.rerata);
-      const valuesTugas = dataPoints.map(t => t.rerataTugas ?? null);
-      const adaGarisTugas = valuesTugas.some(v => v !== null && !isNaN(v));
+      // Filter hanya periode di tahun ajaran aktif & memiliki data akademik (bulan off dilewati)
+      let dataPoints = (trenHistoris || []).filter(t => {
+        const sesuaiTahun = !t.tahunAjaran || !tahunAktif || t.tahunAjaran === tahunAktif;
+        const adaNilai = (t.rerataSumatif && t.rerataSumatif > 0) || (t.rerataTugas && t.rerataTugas > 0) || (t.rerata && t.rerata > 0);
+        return sesuaiTahun && adaNilai;
+      });
 
-      const datasets = [{
-        label: 'Capaian Utama (Sumatif / Utama)',
-        data: valuesUtama,
-        borderColor: '#0B4D3B',
-        backgroundColor: 'rgba(21, 128, 61, 0.14)',
-        borderWidth: 3,
-        pointBackgroundColor: '#0B4D3B',
-        pointBorderColor: '#ffffff',
-        pointBorderWidth: 2,
-        pointRadius: 5,
-        fill: true,
-        tension: 0.3
-      }];
-
-      if (adaGarisTugas) {
-        datasets.push({
-          label: 'Rata-rata Tugas Harian',
-          data: valuesTugas,
-          borderColor: '#D97706',
-          backgroundColor: 'rgba(217, 119, 6, 0.08)',
-          borderWidth: 2,
-          borderDash: [5, 4],
-          pointBackgroundColor: '#D97706',
-          pointBorderColor: '#ffffff',
-          pointBorderWidth: 2,
-          pointRadius: 4,
-          fill: false,
-          tension: 0.3
-        });
+      if (dataPoints.length === 0 && currentUtama > 0) {
+        const isSumatif = /sumatif|ph|uh|sts|sas/i.test(jenisEvalLabel);
+        dataPoints = [{
+          label: periodeNama,
+          jenisEvaluasi: jenisEvalLabel,
+          rerataSumatif: isSumatif ? currentUtama : null,
+          rerataTugas: !isSumatif ? currentUtama : currentTugas
+        }];
       }
 
+      const labels = dataPoints.map(t => [t.label, `(${t.jenisEvaluasi || 'Evaluasi'})`]);
+
+      const valuesSumatif = dataPoints.map(t => {
+        if (t.rerataSumatif != null && t.rerataSumatif > 0) return t.rerataSumatif;
+        if (/sumatif|ph|uh|sts|sas/i.test(t.jenisEvaluasi || '') && t.rerata > 0) return t.rerata;
+        return null;
+      });
+
+      const valuesTugas = dataPoints.map(t => {
+        if (t.rerataTugas != null && t.rerataTugas > 0) return t.rerataTugas;
+        if (/tugas/i.test(t.jenisEvaluasi || '') && !/sumatif|ph|uh|sts|sas/i.test(t.jenisEvaluasi || '') && t.rerata > 0) {
+          return t.rerata;
+        }
+        return null;
+      });
+
+      const valuesKktp = dataPoints.map(() => kktpVal);
+
       chartTrenInstance = new Chart(ctx, {
-        type: 'line',
-        data: { labels, datasets },
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Sumatif / PH / STS',
+              data: valuesSumatif,
+              backgroundColor: '#0B4D3B',
+              borderRadius: 8,
+              barPercentage: 0.72,
+              categoryPercentage: 0.65,
+              order: 2
+            },
+            {
+              label: 'Tugas Harian',
+              data: valuesTugas,
+              backgroundColor: '#F59E0B',
+              borderRadius: 8,
+              barPercentage: 0.72,
+              categoryPercentage: 0.65,
+              order: 3
+            },
+            {
+              type: 'line',
+              label: `Batas KKTP (${kktpVal})`,
+              data: valuesKktp,
+              borderColor: '#EF4444',
+              borderWidth: 1.5,
+              borderDash: [6, 4],
+              pointRadius: 0,
+              pointHoverRadius: 0,
+              fill: false,
+              order: 1
+            }
+          ]
+        },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
           plugins: {
             legend: { display: false },
             tooltip: {
               callbacks: {
-                title: (items) => items[0]?.label || ''
+                title: (items) => {
+                  const idx = items[0]?.dataIndex ?? 0;
+                  const dp = dataPoints[idx];
+                  return dp ? `${dp.label} — ${dp.jenisEvaluasi || 'Evaluasi'}` : '';
+                },
+                label: (ctxItem) => {
+                  if (ctxItem.raw === null || ctxItem.raw === undefined) return null;
+                  return ` ${ctxItem.dataset.label}: ${ctxItem.raw}`;
+                }
               }
             }
           },
           scales: {
-            y: { min: 50, max: 100, grid: { color: '#f1f5f9' }, ticks: { font: { size: 11 } } },
-            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+            y: {
+              min: 50,
+              max: 100,
+              grid: { color: '#f1f5f9' },
+              ticks: { font: { size: 11 } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 10, weight: '600' } }
+            }
           }
         }
       });
@@ -1819,6 +2073,7 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
       });
     }
 
+    // ==================== PRATINJAU & CETAK PDF MODULAR DINAMIS ====================
     function bukaModalPdf() {
       if (!STATE.laporanAktif) return;
       const selPeriode = document.getElementById('selectPeriode');
@@ -1829,15 +2084,29 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
     function renderIsiModalPdf(lap, profil, namaPeriode, kolomAktif) {
       const ak = lap.akademik || {};
       const ats = lap.atsar || {};
+      const btq = lap.btq || null;
+      const sholatEval = lap.pendampinganSholat || null;
+      const mapelList = ak.mapel || [];
+
+      const modulAktif = lap.modulAktif || {
+        akademik: mapelList.length > 0,
+        atsar: true,
+        btq: Boolean(btq && Object.keys(btq).length > 0),
+        pendampinganSholat: Boolean(sholatEval && Object.keys(sholatEval).length > 0)
+      };
+
       const daftarKolom = Array.isArray(kolomAktif) && kolomAktif.length > 0
         ? kolomAktif
-        : deteksiKolomAktif(ak.mapel || []);
+        : deteksiKolomAktif(mapelList);
 
       const adaSumatif = ak.adaSumatif ?? daftarKolom.some(k => k.isSumatif);
-      const jenisEval = ak.jenisEvaluasi || (adaSumatif ? 'Evaluasi Sumatif & Tugas' : 'Evaluasi Tugas Harian');
+      let labelModulTerbit = ['ATSAR'];
+      if (modulAktif.akademik && mapelList.length > 0) labelModulTerbit.unshift('Akademik');
+      if (modulAktif.btq && btq) labelModulTerbit.push('BTQ');
+      if (modulAktif.pendampinganSholat && sholatEval) labelModulTerbit.push('Pendampingan Sholat');
 
       document.getElementById('pdfPeriode').innerText = `${namaPeriode} • TA ${profil.tahunAjaran}`;
-      document.getElementById('pdfJenisEvaluasi').innerText = `Jenis Evaluasi: ${jenisEval}`;
+      document.getElementById('pdfJenisEvaluasi').innerText = `Laporan: ${labelModulTerbit.join(' • ')}`;
       document.getElementById('pdfNama').innerText = profil.nama;
       document.getElementById('pdfRombel').innerText = profil.rombel;
       document.getElementById('pdfNisn').innerText = profil.nisn;
@@ -1846,44 +2115,46 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
       document.getElementById('pdfTtdWalas').innerText = profil.waliKelas || '-';
       document.getElementById('pdfTanggalCetak').innerText = `Surabaya, ${namaPeriode}`;
 
-      let ringkasanPdf = [];
-      if (adaSumatif && ak.rerataSumatif && ak.rerataSumatif !== '-') ringkasanPdf.push(`Rerata Sumatif: ${ak.rerataSumatif}`);
-      if (ak.rerataTugas && ak.rerataTugas !== '-') ringkasanPdf.push(`Rerata Tugas: ${ak.rerataTugas}`);
-      if (!ringkasanPdf.length && (ak.rerataUtama || ak.rerataSum2)) ringkasanPdf.push(`Rerata: ${ak.rerataUtama || ak.rerataSum2}`);
-      document.getElementById('pdfRingkasanNilai').innerText = ringkasanPdf.join(' | ');
+      // Penomoran abjad dinamis (A., B., C., D.) mengikuti modul yang aktif
+      const hurufUrut = ['A', 'B', 'C', 'D'];
+      let idxHuruf = 0;
 
-      const imgQr = document.getElementById('pdfQrWalas');
-      const phQr = document.getElementById('pdfQrPlaceholder');
-      if (lap.qrWaliKelasUrl) {
-        imgQr.src = lap.qrWaliKelasUrl;
-        imgQr.classList.remove('hidden');
-        phQr.classList.add('hidden');
+      // 1. Bagian Akademik PDF
+      const secAkad = document.getElementById('pdfSectionAkademik');
+      if (modulAktif.akademik && mapelList.length > 0) {
+        secAkad.classList.remove('hidden');
+        document.getElementById('pdfHeadingAkademik').innerText = `${hurufUrut[idxHuruf++]}. CAPAIAN AKADEMIK (${ak.jenisEvaluasi || 'Evaluasi'})`;
+
+        let ringkasanPdf = [];
+        if (adaSumatif && ak.rerataSumatif && ak.rerataSumatif !== '-') ringkasanPdf.push(`Rerata Sumatif: ${ak.rerataSumatif}`);
+        if (ak.rerataTugas && ak.rerataTugas !== '-') ringkasanPdf.push(`Rerata Tugas: ${ak.rerataTugas}`);
+        if (!ringkasanPdf.length && (ak.rerataUtama || ak.rerataSum2)) ringkasanPdf.push(`Rerata: ${ak.rerataUtama || ak.rerataSum2}`);
+        document.getElementById('pdfRingkasanNilai').innerText = ringkasanPdf.join(' | ');
+
+        document.getElementById('pdfTheadAkademik').innerHTML = `
+          <tr>
+            <th class="border border-slate-200 py-2 px-3 text-left">Mata Pelajaran</th>
+            ${daftarKolom.map(k => `<th class="border border-slate-200 py-2 px-2 text-center">${k.label}</th>`).join('')}
+          </tr>`;
+
+        document.getElementById('pdfTbodyAkademik').innerHTML = mapelList.map(m => `
+          <tr>
+            <td class="border border-slate-200 py-1.5 px-3 font-medium">${m.nama}</td>
+            ${daftarKolom.map(k => `<td class="border border-slate-200 py-1.5 px-2 text-center ${k.isSumatif ? 'font-bold' : ''}">${ambilNilaiKolomMapel(m, k)}</td>`).join('')}
+          </tr>`
+        ).join('');
+
+        const abs = ak.absensi || {};
+        document.getElementById('pdfAbsensi').innerText = `Sakit: ${abs.s === '-' ? 0 : (abs.s||0)} | Izin: ${abs.i === '-' ? 0 : (abs.i||0)} | Alpha: ${abs.a === '-' ? 0 : (abs.a||0)}`;
+        const mapelTuntas = ak.mapelTuntas != null ? ak.mapelTuntas : mapelList.length;
+        const totalMapel = ak.totalMapelDinilai || mapelList.length || 16;
+        document.getElementById('pdfKetuntasan').innerText = `${mapelTuntas} dari ${totalMapel} Mapel Tuntas (KKTP ≥ ${ak.kktp || 80})`;
       } else {
-        imgQr.src = '';
-        imgQr.classList.add('hidden');
-        phQr.classList.remove('hidden');
+        secAkad.classList.add('hidden');
       }
 
-      document.getElementById('pdfTheadAkademik').innerHTML = `
-        <tr>
-          <th class="border border-slate-200 py-2 px-3 text-left">Mata Pelajaran</th>
-          ${daftarKolom.map(k => `<th class="border border-slate-200 py-2 px-2 text-center">${k.label}</th>`).join('')}
-        </tr>`;
-
-      document.getElementById('pdfTbodyAkademik').innerHTML = (ak.mapel || []).map(m => `
-        <tr>
-          <td class="border border-slate-200 py-1.5 px-3 font-medium">${m.nama}</td>
-          ${daftarKolom.map(k => `<td class="border border-slate-200 py-1.5 px-2 text-center ${k.isSumatif ? 'font-bold' : ''}">${ambilNilaiKolomMapel(m, k)}</td>`).join('')}
-        </tr>`
-      ).join('');
-
-      const abs = ak.absensi || {};
-      document.getElementById('pdfAbsensi').innerText = `Sakit: ${abs.s === '-' ? 0 : (abs.s||0)} | Izin: ${abs.i === '-' ? 0 : (abs.i||0)} | Alpha: ${abs.a === '-' ? 0 : (abs.a||0)}`;
-      const mapelTuntas = ak.mapelTuntas != null ? ak.mapelTuntas : (ak.mapel || []).length;
-      const totalMapel = ak.totalMapelDinilai || (ak.mapel || []).length || 16;
-      document.getElementById('pdfKetuntasan').innerText = `${mapelTuntas} dari ${totalMapel} Mapel Tuntas (KKTP ≥ ${ak.kktp || 80})`;
-      document.getElementById('pdfCatatan').innerText = ak.catatanWalas || '-';
-
+      // 2. Bagian ATSAR PDF
+      document.getElementById('pdfHeadingAtsar').innerText = `${hurufUrut[idxHuruf++]}. CAPAIAN KARAKTER & PEMBIASAAN (ATSAR)`;
       const sw = ats.sholatWajib || {};
       const avgSw = Math.round(((sw.shubuh||0) + (sw.dhuhur||0) + (sw.ashar||0) + (sw.maghrib||0) + (sw.isya||0)) / 5);
       const ib = ats.ibadahSunnah || {};
@@ -1899,10 +2170,10 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
       const infoD = getPredikatAspekBCD(avgPm);
 
       const dimensiAtsar = [
-        { judul: 'A. Sholat Wajib 5 Waktu (Berjama\'ah)', val: avgSw, pred: infoA.text, ket: `Ananda ${profil.nama} ${infoA.narasi} sholat wajib berjama'ah 5 waktu.` },
-        { judul: 'B. Dzikir, Doa, Sholat Sunnah & Tilawah', val: avgIb, pred: infoB.text, ket: `Ananda ${profil.nama} ${infoB.narasi} membiasakan dzikir, doa, sholat sunnah, dan tilawah harian.` },
-        { judul: 'C. Akhlaq Mulia di Rumah', val: avgAkh, pred: infoC.text, ket: `Ananda ${profil.nama} ${infoC.narasi} menerapkan adab 3S, membantu orang tua, dan menjaga aurat.` },
-        { judul: 'D. Peduli & Mandiri di Rumah', val: avgPm, pred: infoD.text, ket: `Ananda ${profil.nama} ${infoD.narasi} menjaga kerapian lingkungan dan kemandirian di rumah.` }
+        { judul: '1. Sholat Wajib 5 Waktu (Berjama\'ah)', val: avgSw, pred: infoA.text, ket: `Ananda ${profil.nama} ${infoA.narasi} sholat wajib berjama'ah 5 waktu.` },
+        { judul: '2. Dzikir, Doa, Sholat Sunnah & Tilawah', val: avgIb, pred: infoB.text, ket: `Ananda ${profil.nama} ${infoB.narasi} membiasakan dzikir, doa, sholat sunnah, dan tilawah harian.` },
+        { judul: '3. Akhlaq Mulia di Rumah', val: avgAkh, pred: infoC.text, ket: `Ananda ${profil.nama} ${infoC.narasi} menerapkan adab 3S, membantu orang tua, dan menjaga aurat.` },
+        { judul: '4. Peduli & Mandiri di Rumah', val: avgPm, pred: infoD.text, ket: `Ananda ${profil.nama} ${infoD.narasi} menjaga kerapian lingkungan dan kemandirian di rumah.` }
       ];
 
       document.getElementById('pdfGridAtsar').innerHTML = dimensiAtsar.map(d => `
@@ -1915,6 +2186,48 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
         </div>`
       ).join('');
 
+      // 3. Bagian BTQ PDF (Jika Aktif)
+      const secBtq = document.getElementById('pdfSectionBtq');
+      if (modulAktif.btq && btq) {
+        secBtq.classList.remove('hidden');
+        document.getElementById('pdfHeadingBtq').innerText = `${hurufUrut[idxHuruf++]}. CAPAIAN BACA TULIS AL-QUR'AN (BTQ)`;
+        document.getElementById('pdfBtqCapaian').innerText = `Capaian: ${btq.capaianMateri || '-'}`;
+        const aspekHtml = (btq.aspek || []).map(a => `<span class="inline-block mr-3">• ${a.label}: <strong>${a.nilai}</strong></span>`).join('');
+        document.getElementById('pdfGridBtq').innerHTML = `
+          <div>${aspekHtml || '-'}</div>
+          ${btq.catatan && btq.catatan !== '-' ? `<div class="text-[11px] text-slate-600">Catatan BTQ: ${btq.catatan}</div>` : ''}`;
+      } else {
+        secBtq.classList.add('hidden');
+      }
+
+      // 4. Bagian Pendampingan Sholat PDF (Jika Aktif)
+      const secSholat = document.getElementById('pdfSectionSholat');
+      if (modulAktif.pendampinganSholat && sholatEval) {
+        secSholat.classList.remove('hidden');
+        document.getElementById('pdfHeadingSholat').innerText = `${hurufUrut[idxHuruf++]}. EVALUASI PENDAMPINGAN SHOLAT`;
+        document.getElementById('pdfSholatPredikat').innerText = sholatEval.predikatUmum && sholatEval.predikatUmum !== '-' ? `Hasil: ${sholatEval.predikatUmum}` : '';
+        const aspekHtml = (sholatEval.aspek || []).map(a => `<span class="inline-block mr-3">• ${a.label}: <strong>${a.nilai}</strong></span>`).join('');
+        document.getElementById('pdfGridSholat').innerHTML = `
+          <div>${aspekHtml || '-'}</div>
+          ${sholatEval.catatan && sholatEval.catatan !== '-' ? `<div class="text-[11px] text-slate-600">Catatan Pendampingan: ${sholatEval.catatan}</div>` : ''}`;
+      } else {
+        secSholat.classList.add('hidden');
+      }
+
+      // QR & Catatan
+      const imgQr = document.getElementById('pdfQrWalas');
+      const phQr = document.getElementById('pdfQrPlaceholder');
+      if (lap.qrWaliKelasUrl) {
+        imgQr.src = lap.qrWaliKelasUrl;
+        imgQr.classList.remove('hidden');
+        phQr.classList.add('hidden');
+      } else {
+        imgQr.src = '';
+        imgQr.classList.add('hidden');
+        phQr.classList.remove('hidden');
+      }
+
+      document.getElementById('pdfCatatan').innerText = ak.catatanWalas || 'Pertahankan semangat belajar dan pembiasaan ibadah yang baik.';
       document.getElementById('modalPdf').classList.remove('hidden');
       lucide.createIcons();
     }
@@ -2084,16 +2397,22 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
     }
 
     function switchTab(tabName) {
-      ['ringkasan', 'akademik', 'atsar', 'feedback'].forEach(t => {
-        document.getElementById('content-' + t).classList.add('hidden');
+      ['ringkasan', 'akademik', 'atsar', 'btq', 'sholat', 'feedback'].forEach(t => {
+        const contentEl = document.getElementById('content-' + t);
         const btn = document.getElementById('tab-' + t);
-        btn.classList.remove('bg-[#0B4D3B]', 'text-white');
-        btn.classList.add('text-slate-600', 'hover:bg-[#FAFCFB]');
+        if (contentEl) contentEl.classList.add('hidden');
+        if (btn) {
+          btn.classList.remove('bg-[#0B4D3B]', 'text-white');
+          btn.classList.add('text-slate-600', 'hover:bg-[#FAFCFB]');
+        }
       });
-      document.getElementById('content-' + tabName).classList.remove('hidden');
+      const activeContent = document.getElementById('content-' + tabName);
       const activeBtn = document.getElementById('tab-' + tabName);
-      activeBtn.classList.remove('text-slate-600', 'hover:bg-[#FAFCFB]');
-      activeBtn.classList.add('bg-[#0B4D3B]', 'text-white');
+      if (activeContent) activeContent.classList.remove('hidden');
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-600', 'hover:bg-[#FAFCFB]');
+        activeBtn.classList.add('bg-[#0B4D3B]', 'text-white');
+      }
     }
 
     function logout() {
