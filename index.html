@@ -1124,10 +1124,17 @@
       const nipaParam   = String(urlParams.get('nipa') || 'KURIKULUM').trim();
       const referrer    = String(document.referrer || '').toLowerCase();
 
+      const hasKurikulumUrl = (fromParam === 'kurikulum' || roleParam === 'guru');
+      if (hasKurikulumUrl) {
+        try { sessionStorage.removeItem('atsar_manual_logout'); } catch (e) {}
+      }
+
+      let isManualLogout = false;
+      try { isManualLogout = sessionStorage.getItem('atsar_manual_logout') === '1'; } catch (e) {}
+
       const isFromKurikulum =
-        fromParam === 'kurikulum' ||
-        roleParam === 'guru' ||
-        referrer.includes('kurikulum-smpalirsyad.ypas.web.id');
+        hasKurikulumUrl ||
+        (!isManualLogout && referrer.includes('kurikulum-smpalirsyad.ypas.web.id'));
 
       if (!isFromKurikulum) {
         if (portalParam === 'guru') bukaGerbangLogin('guru');
@@ -1143,6 +1150,10 @@
       const loginView = document.getElementById('loginView');
       const gatewayCards = document.getElementById('gatewayCardsBox');
       if (gatewayCards) {
+        // Simpan tampilan 2 kartu gerbang asli agar bisa dipulihkan saat tombol Keluar diklik
+        if (!window._defaultGatewayHtml) {
+          window._defaultGatewayHtml = gatewayCards.innerHTML;
+        }
         gatewayCards.innerHTML = `
           <div class="col-span-2 max-w-md mx-auto bg-white rounded-3xl p-8 text-center shadow-2xl space-y-3">
             <div class="w-10 h-10 border-4 border-[#0B4D3B] border-t-transparent rounded-full animate-spin mx-auto"></div>
@@ -1167,12 +1178,18 @@
           return;
         }
 
+        if (gatewayCards && window._defaultGatewayHtml) {
+          gatewayCards.innerHTML = window._defaultGatewayHtml;
+        }
         if (loginView) loginView.classList.remove('hidden');
         bukaGerbangLogin('guru');
         document.getElementById('alertGuruText').innerText =
           (res && res.message) || 'Sesi otomatis belum aktif di server. Silakan masuk menggunakan Username & PIN.';
         document.getElementById('alertGuru').classList.remove('hidden');
       } catch (err) {
+        if (gatewayCards && window._defaultGatewayHtml) {
+          gatewayCards.innerHTML = window._defaultGatewayHtml;
+        }
         bukaGerbangLogin('guru');
         document.getElementById('alertGuruText').innerText =
           'Gagal menghubungkan sesi otomatis: ' + err.message;
@@ -2670,6 +2687,14 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
     }
 
     function logout(skipServerRevoke = false) {
+      try { sessionStorage.setItem('atsar_manual_logout', '1'); } catch (e) {}
+
+      // Kembalikan kartu pilihan Gerbang Masuk (Wali Murid & Guru) yang sempat tertimpa loading
+      const gatewayCards = document.getElementById('gatewayCardsBox');
+      if (gatewayCards && window._defaultGatewayHtml) {
+        gatewayCards.innerHTML = window._defaultGatewayHtml;
+      }
+
       const tokenToRevoke = STATE.sessionToken;
       if (!skipServerRevoke && tokenToRevoke) {
         fetch(API_ATSAR_URL, {
