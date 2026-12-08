@@ -1116,11 +1116,68 @@
       lucide.createIcons();
     }
 
-    (function cekParameterGerbangUrl() {
+    (async function cekAutoLoginKurikulum() {
       const urlParams = new URLSearchParams(window.location.search);
       const portalParam = String(urlParams.get('portal') || '').toLowerCase();
-      if (portalParam === 'guru') bukaGerbangLogin('guru');
-      else if (portalParam === 'wali') bukaGerbangLogin('wali');
+      const fromParam   = String(urlParams.get('from') || urlParams.get('src') || '').toLowerCase();
+      const roleParam   = String(urlParams.get('role') || '').toLowerCase();
+      const nipaParam   = String(urlParams.get('nipa') || 'KURIKULUM').trim();
+      const referrer    = String(document.referrer || '').toLowerCase();
+
+      const isFromKurikulum =
+        fromParam === 'kurikulum' ||
+        roleParam === 'guru' ||
+        referrer.includes('kurikulum-smpalirsyad.ypas.web.id');
+
+      if (!isFromKurikulum) {
+        if (portalParam === 'guru') bukaGerbangLogin('guru');
+        else if (portalParam === 'wali') bukaGerbangLogin('wali');
+        return;
+      }
+
+      try {
+        const cleanUrl = window.location.origin + window.location.pathname;
+        window.history.replaceState({}, document.title, cleanUrl);
+      } catch (e) {}
+
+      const loginView = document.getElementById('loginView');
+      const gatewayCards = document.getElementById('gatewayCardsBox');
+      if (gatewayCards) {
+        gatewayCards.innerHTML = `
+          <div class="col-span-2 max-w-md mx-auto bg-white rounded-3xl p-8 text-center shadow-2xl space-y-3">
+            <div class="w-10 h-10 border-4 border-[#0B4D3B] border-t-transparent rounded-full animate-spin mx-auto"></div>
+            <h2 class="font-extrabold text-base text-slate-900">Membuka Ruang Guru & Kurikulum...</h2>
+            <p class="text-xs text-slate-500">Menghubungkan sesi terintegrasi dari Dashboard Kurikulum SMP Al-Irsyad Surabaya.</p>
+          </div>`;
+      }
+
+      try {
+        const res = await callAtsarApi('login_kurikulum', {
+          nipa: nipaParam,
+          source: 'kurikulum-smpalirsyad.ypas.web.id'
+        }, { method: 'POST' });
+
+        if (res && res.success) {
+          STATE.role = 'guru';
+          STATE.sessionToken = res.sessionToken;
+          STATE.canPrintPdf = true;
+          STATE.profilGuru = res.profilGuru;
+          STATE.daftarPeriode = res.daftarPeriode;
+          initDashboardGuru(res);
+          return;
+        }
+
+        if (loginView) loginView.classList.remove('hidden');
+        bukaGerbangLogin('guru');
+        document.getElementById('alertGuruText').innerText =
+          (res && res.message) || 'Sesi otomatis belum aktif di server. Silakan masuk menggunakan Username & PIN.';
+        document.getElementById('alertGuru').classList.remove('hidden');
+      } catch (err) {
+        bukaGerbangLogin('guru');
+        document.getElementById('alertGuruText').innerText =
+          'Gagal menghubungkan sesi otomatis: ' + err.message;
+        document.getElementById('alertGuru').classList.remove('hidden');
+      }
     })();
 
     // Login Gerbang 1: Wali Murid / Siswa (via POST)
